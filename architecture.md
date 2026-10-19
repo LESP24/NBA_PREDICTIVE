@@ -42,3 +42,12 @@ Para evaluar el contexto táctico y los enfrentamientos directos, el sistema cru
 - **Pace (Ritmo de juego):** ¿El equipo rival juega a un ritmo rápido (más posesiones y tiros) o lento?
 - **Head-to-Head (H2H):** El historial directo del jugador contra ese equipo específico en los últimos enfrentamientos.
 - **Playstyle Context (Contexto de Estilo de Juego):** Identificación de ventajas tácticas. Por ejemplo, evaluar si Luka Dončić orquestando a los Lakers se enfrenta a una defensa que presiona alto y fuerza pérdidas, o si Anthony Davis en la pintura de los Wizards juega contra un equipo débil en el rebote defensivo.
+
+
+## 6. Phase 3: Game Lines & Totals (Proyección de Partidos)
+Para complementar el análisis individual de Player Props, el motor evaluará las líneas de juego completas cruzando la eficiencia de ambos equipos para buscar discrepancias contra Las Vegas.
+
+1. **Offensive & Defensive Rating:** El sistema extrae los puntos anotados y permitidos por cada 100 posesiones de ambos equipos desde la base de datos avanzada de la NBA.
+2. **Pace Crossing (Cruce de Ritmos):** Se promedia la velocidad de juego de ambos equipos para determinar matemáticamente las posesiones exactas que tendrá el partido.
+3. **Score Projection (Proyección de Marcador):** El motor calcula el marcador final mediante regla de tres sumando la métrica estándar de localía (*Home Court Advantage* = +2.5 pts).
+4. **Value Detection (Detección de Valor):** Compara el total proyectado (*Game Totals*) y la ventaja del ganador (*Point Spread*) contra las líneas oficiales publicadas por los casinos para detectar ventajas matemáticas antes del Tip-off.

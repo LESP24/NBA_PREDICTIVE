@@ -40,6 +40,14 @@ def _fga_reciente(df, n=10):
     return float(jugados.head(n)["FGA"].mean())
 
 
+def _min_reciente(df, n=10):
+    """Promedio de MIN de los últimos n partidos jugados con MIN > 0."""
+    jugados = df[df["MIN"] > 0] if not df.empty else df
+    if jugados.empty:
+        return 0.0
+    return float(jugados.head(n)["MIN"].mean())
+
+
 def armar_parlay(picks):
     """
     Parlay conservador: máx. MAX_PIERNAS_PARLAY piernas, una por jugador y un máximo por equipo
@@ -341,6 +349,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
 
         # Volumen liberado por lesionados, repartido según los tiros recientes de los compañeros
         tiros_liberados = 0.0
+        minutos_liberados = 0.0
         for nombre, estatus in lesionados:
             pid = get_player_id(nombre)
             if not pid:
@@ -350,6 +359,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                 tiros_liberados += tiros
                 res["lesiones"].append({"equipo": eq["alias"], "jugador": nombre, "estatus": estatus,
                                         "tiros_liberados": round(tiros, 1)})
+            minutos_liberados += _min_reciente(_gl(pid)) * peso_volumen(estatus)
 
         fgas = {c["clave"]: _fga_reciente(c["df"]) for c in candidatos}
         total_fga = sum(fgas.values())
@@ -363,6 +373,15 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                 k: min(P.EXTRA_PUNTOS_MAX,
                        tiros_liberados * (v / denominador) * P.ABSORCION_VOLUMEN * P.PUNTOS_POR_TIRO)
                 for k, v in fgas.items()}
+
+        minutos_prom = {c["clave"]: _min_reciente(c["df"]) for c in candidatos}
+        minutos_extra_de = {}
+        if P.AJUSTAR_MINUTOS_POR_BAJAS and minutos_liberados > 0:
+            suma_prom = sum(minutos_prom.values())
+            if suma_prom > 0:
+                for c in candidatos:
+                    proporcion = minutos_prom.get(c["clave"], 0) / suma_prom
+                    minutos_extra_de[c["clave"]] = minutos_liberados * P.FRACCION_MINUTOS_REPARTIDOS * proporcion
 
         # Evaluar TODOS los mercados con línea
         for c in candidatos:
@@ -384,7 +403,10 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                 casino = c["casino"].get(mercado)
                 if casino:
                     proy_j = proyectar_jugador(
-                        **base, extra_puntos=extra if P.APLICAR_USO_A_CASINO else 0.0)
+                        **base,
+                        extra_puntos=(0.0 if P.AJUSTAR_MINUTOS_POR_BAJAS
+                                      else (extra if P.APLICAR_USO_A_CASINO else 0.0)),
+                        minutos_extra=minutos_extra_de.get(c["clave"], 0.0))
                     if proy_j:
                         cand = evaluar_linea(proy_j["media"], proy_j["sigma"], casino["linea"], dist,
                                              casino.get("over"), casino.get("under"))
@@ -398,11 +420,13 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                                 pick["escalera"] = escalera_multiplicadores(
                                     proy_j["media"], proy_j["sigma"], casino["linea"], dist,
                                     p_justa_over, lado=cand["direccion"])
+                            pick["ajuste_bajas"] = bool(P.AJUSTAR_MINUTOS_POR_BAJAS)
                             res["picks"].append(pick)
 
                 umbrales = normalizar_umbrales(c["draftea"].get(mercado))
                 if umbrales:
-                    proy_j = proyectar_jugador(**base, extra_puntos=extra)
+                    proy_j = proyectar_jugador(**base, extra_puntos=0.0 if P.AJUSTAR_MINUTOS_POR_BAJAS else extra,
+                                               minutos_extra=minutos_extra_de.get(c["clave"], 0.0))
                     if proy_j:
                         mejor = None   # entre varios umbrales del mismo mercado se queda el de mayor EV
                         for u in umbrales:
@@ -417,9 +441,11 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                             if cand and (mejor is None or cand["calidad"] > mejor[0]["calidad"]):
                                 mejor = (cand, linea_ef)
                         if mejor:
-                            res["picks"].append(_armar_pick(
+                            pick = _armar_pick(
                                 juego, eq["alias"], c["nombre"], c["clave"], c["pid"],
-                                mercado, "Draftea", mejor[1], mejor[0], proy_j))
+                                mercado, "Draftea", mejor[1], mejor[0], proy_j)
+                            pick["ajuste_bajas"] = bool(P.AJUSTAR_MINUTOS_POR_BAJAS)
+                            res["picks"].append(pick)
 
     if omitidos:
         res["avisos"].append(f"{omitidos} jugadores omitidos por no encontrarse su ID o su historial.")

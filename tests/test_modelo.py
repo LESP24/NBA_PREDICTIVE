@@ -1027,7 +1027,7 @@ class TestPickLog(unittest.TestCase):
         self.assertEqual(res[("game_ml", "VISITANTE")], ("LOSS", -2.0))
 
         texto = pick_log.resumen_texto()
-        for nombre in ("Total", "Spread", "Ganador"):
+        for nombre in ("Total", "Spread", "Moneyline"):
             self.assertIn(nombre, texto)
 
     def test_resumen_vacio(self):

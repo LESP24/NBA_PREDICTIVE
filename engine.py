@@ -47,7 +47,7 @@ def armar_parlay(picks):
     asume independencia, así que es una estimación optimista.
     """
     elegidos, jugadores, por_equipo = [], set(), {}
-    for p in sorted(picks, key=lambda x: x["calidad"], reverse=True):
+    for p in sorted(picks, key=lambda x: x.get("calidad") or 0, reverse=True):
         if p["jugador_norm"] in jugadores:
             continue
         if por_equipo.get(p["equipo"], 0) >= P.MAX_PIERNAS_POR_EQUIPO:
@@ -429,7 +429,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
             "solo se aplica a las líneas de Draftea.")
 
     # 4. ORDEN Y PARLAYS ------------------------------------------------------------
-    res["picks"].sort(key=lambda p: (p["fuente"], -p["calidad"]))
+    res["picks"].sort(key=lambda p: (p["fuente"], -(p.get("calidad") or 0)))
     for fuente in ("Draftea", "Oficial"):
         parlay = armar_parlay([p for p in res["picks"] if p["fuente"] == fuente])
         if parlay:

@@ -41,7 +41,7 @@ def _rival_de(matchup):
 def proyectar_jugador(df, mercado, fecha, rival, es_local,
                       pace_factor=1.0, def_factor=1.0,
                       spread_abs=None, es_favorito=None, extra_puntos=0.0, minutos_max=None,
-                      ctx_tipo=None, pos_factor=1.0):
+                      ctx_tipo=None, pos_factor=1.0, minutos_extra=0.0):
     """
     df: game log (más reciente primero) con GAME_DATE, MATCHUP, MIN, PF y la columna del mercado.
     pace_factor: ritmo esperado del partido relativo al habitual del jugador.
@@ -106,6 +106,10 @@ def proyectar_jugador(df, mercado, fecha, rival, es_local,
             flags.append(f"Riesgo de blowout (-{penal * 100:.0f}% min)")
 
     minutos_proy = min(min_base * factor_min, ctx["minutos_max"])
+    if minutos_extra > 0:
+        minutos_proy = min(minutos_proy + minutos_extra, P.MINUTOS_TOPE_JUGADOR)
+        if minutos_extra >= 1:
+            flags.append(f"+{minutos_extra:.0f} min por bajas")
     if minutos_max is not None and minutos_proy > minutos_max:
         minutos_proy = float(minutos_max)
         flags.append(f"Límite de minutos ({minutos_max:g})")

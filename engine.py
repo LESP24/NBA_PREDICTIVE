@@ -360,6 +360,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                 res["lesiones"].append({"equipo": eq["alias"], "jugador": nombre, "estatus": estatus,
                                         "tiros_liberados": round(tiros, 1)})
             minutos_liberados += _min_reciente(_gl(pid)) * peso_volumen(estatus)
+        n_out = sum(1 for _, est in lesionados if est == "OUT")
 
         fgas = {c["clave"]: _fga_reciente(c["df"]) for c in candidatos}
         total_fga = sum(fgas.values())
@@ -421,6 +422,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                                     proy_j["media"], proy_j["sigma"], casino["linea"], dist,
                                     p_justa_over, lado=cand["direccion"])
                             pick["ajuste_bajas"] = bool(P.AJUSTAR_MINUTOS_POR_BAJAS)
+                            pick["companeros_out"] = n_out
                             res["picks"].append(pick)
 
                 umbrales = normalizar_umbrales(c["draftea"].get(mercado))
@@ -445,6 +447,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                                 juego, eq["alias"], c["nombre"], c["clave"], c["pid"],
                                 mercado, "Draftea", mejor[1], mejor[0], proy_j)
                             pick["ajuste_bajas"] = bool(P.AJUSTAR_MINUTOS_POR_BAJAS)
+                            pick["companeros_out"] = n_out
                             res["picks"].append(pick)
 
     if omitidos:

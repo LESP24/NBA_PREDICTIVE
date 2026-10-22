@@ -36,11 +36,13 @@ CREATE TABLE IF NOT EXISTS picks (
     prob_modelo REAL, prob_justa REAL, prob_final REAL, edge REAL, ev REAL,
     resultado TEXT, valor_real REAL,
     linea_cierre REAL, clv REAL,
-    tipo_juego TEXT, factores TEXT
+    tipo_juego TEXT, factores TEXT,
+    minutos_proy REAL, flags TEXT, ajuste_bajas INTEGER, companeros_out INTEGER
 )
 """
 # Columnas añadidas después de la primera versión: se agregan a bases de datos existentes sin perder datos
-COLUMNAS_NUEVAS = {"tipo_juego": "TEXT", "factores": "TEXT"}
+COLUMNAS_NUEVAS = {"tipo_juego": "TEXT", "factores": "TEXT",
+                   "minutos_proy": "REAL", "flags": "TEXT", "ajuste_bajas": "INTEGER", "companeros_out": "INTEGER"}
 
 FACTORES_RESUMEN = ("lesiones_equipo", "onoff", "descanso_viaje", "defensa_posicion")
 
@@ -81,6 +83,10 @@ def registrar_picks(res):
     filas = []
     for p in picks:
         fila = {k: p.get(k) for k in CAMPOS_PICK}
+        fila["minutos_proy"] = p.get("minutos_proy")
+        fila["flags"] = " | ".join(p.get("flags", [])) if p.get("flags") else None
+        fila["ajuste_bajas"] = p.get("ajuste_bajas")
+        fila["companeros_out"] = p.get("companeros_out")
         fila["tipo_juego"] = tipo
         fila["factores"] = json.dumps(globales + list(p.get("flags") or []), ensure_ascii=False)
         filas.append(fila)
@@ -92,10 +98,12 @@ def registrar_picks(res):
         conn.executemany(
             """INSERT INTO picks (fecha, away, home, equipo, jugador, jugador_id, mercado, direccion,
                                   fuente, linea, precio, proyeccion, sigma, prob_modelo, prob_justa,
-                                  prob_final, edge, ev, tipo_juego, factores)
+                                  prob_final, edge, ev, tipo_juego, factores,
+                                  minutos_proy, flags, ajuste_bajas, companeros_out)
                VALUES (:fecha, :away, :home, :equipo, :jugador, :jugador_id, :mercado, :direccion,
                        :fuente, :linea, :precio, :proyeccion, :sigma, :prob_modelo, :prob_justa,
-                       :prob_final, :edge, :ev, :tipo_juego, :factores)""",
+                       :prob_final, :edge, :ev, :tipo_juego, :factores,
+                      :minutos_proy, :flags, :ajuste_bajas, :companeros_out)""",
             filas)
     conn.close()
     return len(filas)

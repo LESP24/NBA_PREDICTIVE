@@ -11,6 +11,12 @@ antes de confiar en ellos con dinero real.
 #   col  = columna en el game log de nba_api
 #   dist = distribución usada para convertir proyección en probabilidad
 # ---------------------------------------------------------------------------
+MERCADOS_PARTIDO = {
+    "game_ml": "Moneyline",
+    "game_spread": "Spread",
+    "game_total": "Total",
+}
+
 MERCADOS = {
     "player_points":   {"cols": ["PTS"],  "nombre": "Puntos",      "dist": "normal"},
     "player_rebounds": {"cols": ["REB"],  "nombre": "Rebotes",     "dist": "conteo"},
@@ -24,17 +30,18 @@ MERCADOS = {
     "player_points_rebounds":         {"cols": ["PTS", "REB"],        "nombre": "Pts+Reb",     "dist": "normal"},
     "player_rebounds_assists":        {"cols": ["REB", "AST"],        "nombre": "Reb+Ast",     "dist": "normal"},
 }
+
 # Solo estos se piden a The Odds API (cada mercado cuesta créditos)
 MERCADOS_ODDS = ["player_points", "player_rebounds", "player_assists",
                  "player_threes", "player_steals", "player_blocks"]
 MERCADOS_ACTIVOS = list(MERCADOS)
 
-# Mercados de partido (se guardan en el registro con estos nombres)
-MERCADOS_PARTIDO = {"game_ml": "Ganador", "game_spread": "Spread", "game_total": "Total"}
-
 # ---------------------------------------------------------------------------
 # DECISIÓN (edge vs mercado)
 # ---------------------------------------------------------------------------
+# Cuota decimal mínima para que una apuesta sea elegible. No implica valor positivo.
+CUOTA_MINIMA = 1.30
+
 # Cuánto confiar en el modelo frente a la probabilidad "justa" del mercado
 # (0 = solo mercado, 1 = solo modelo). 0.5 evita sobreconfiar en un modelo simple.
 PESO_MODELO = 0.50
@@ -212,3 +219,11 @@ TTL_CALENDARIO_HORAS = 6
 TTL_GAMELOG_ANTERIOR_HORAS = 24 * 30
 TTL_ONOFF_HORAS = 24
 MIN_PARTIDOS_EQUIPO = 8        # si el equipo jugó menos, se usa la temporada anterior
+
+# ---------------------------------------------------------------------------
+# REDISTRIBUCIÓN DE MINUTOS POR BAJAS (supuestos sin calibrar)
+# ---------------------------------------------------------------------------
+AJUSTAR_MINUTOS_POR_BAJAS = False          # bandera global para activar el ajuste
+FRACCION_MINUTOS_REPARTIDOS = 0.8         # fracción de minutos extra a repartir
+MINUTOS_TOPE_JUGADOR = 37.0               # tope máximo de minutos proyectados por jugador
+# son supuestos sin calibrar, ajustar con datos de la temporada

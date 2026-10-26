@@ -423,7 +423,10 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                                     p_justa_over, lado=cand["direccion"])
                             pick["ajuste_bajas"] = bool(P.AJUSTAR_MINUTOS_POR_BAJAS)
                             pick["companeros_out"] = n_out
-                            res["picks"].append(pick)
+                            # DESCARTA UNDER en mercados solo OVER (robos y bloqueos)
+                            mercado_nombre = P.MERCADOS.get(mercado, {}).get("nombre", "")
+                            if not (mercado_nombre in P.MERCADOS_SOLO_OVER and pick["direccion"] == "UNDER"):
+                                res["picks"].append(pick)
 
                 umbrales = normalizar_umbrales(c["draftea"].get(mercado))
                 if umbrales:
@@ -448,7 +451,10 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                                 mercado, "Draftea", mejor[1], mejor[0], proy_j)
                             pick["ajuste_bajas"] = bool(P.AJUSTAR_MINUTOS_POR_BAJAS)
                             pick["companeros_out"] = n_out
-                            res["picks"].append(pick)
+                            # DESCARTA UNDER en mercados solo OVER (robos y bloqueos)
+                            mercado_nombre = P.MERCADOS.get(mercado, {}).get("nombre", "")
+                            if not (mercado_nombre in P.MERCADOS_SOLO_OVER and pick["direccion"] == "UNDER"):
+                                res["picks"].append(pick)
 
     if omitidos:
         res["avisos"].append(f"{omitidos} jugadores omitidos por no encontrarse su ID o su historial.")

@@ -34,6 +34,7 @@ MERCADOS = {
 # Solo estos se piden a The Odds API (cada mercado cuesta créditos)
 MERCADOS_ODDS = ["player_points", "player_rebounds", "player_assists",
                  "player_threes", "player_steals", "player_blocks"]
+MERCADOS_SOLO_OVER = ("Robos", "Bloqueos")
 MERCADOS_ACTIVOS = list(MERCADOS)
 
 # ---------------------------------------------------------------------------

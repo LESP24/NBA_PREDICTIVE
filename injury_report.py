@@ -265,8 +265,17 @@ def set_injury_status(nombre, estatus):
         raise ValueError(f"Estatus inválido: {estatus}. Usa OUT, QUESTIONABLE o ACTIVE.")
 
     datos = _leer()
-    clave = normalizar_nombre(nombre)
-    datos["reportes"] = {n: e for n, e in datos["reportes"].items() if normalizar_nombre(n) != clave}
+    clave = normalizar_nombre(_preparar_nombre(nombre))
+    mapa_activos = _obtener_mapa_activos()
+
+    def _es_misma_entrada(n):
+        if normalizar_nombre(_preparar_nombre(n)) == clave:
+            return True
+        # Entrada abreviada vieja ("N. Marshall") que se resuelve a este jugador
+        estado, clave_resuelta, _, _ = _resolver_estado_nombre(n, mapa_activos)
+        return estado == "RESUELTO" and clave_resuelta == clave
+
+    datos["reportes"] = {n: e for n, e in datos["reportes"].items() if not _es_misma_entrada(n)}
     if estatus != "ACTIVE":
         datos["reportes"][nombre] = estatus
     _guardar(datos)

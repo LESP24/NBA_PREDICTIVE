@@ -6,9 +6,11 @@ produciría picks basados en información falsa.
 El reparto del volumen liberado lo hace engine.py con datos reales (proporcional a los
 tíros recientes de los compañeros), así que no hace falta mantener una matriz de suplentes.
 """
+import difflib
 import json
 import logging
 import os
+import re
 from datetime import datetime
 
 from utils import normalizar_nombre
@@ -49,6 +51,35 @@ def _max_severe(a, b):
     return a if orden.get(a, 0) >= orden.get(b, 0) else b
 
 
+def _preparar_nombre(nombre):
+    """
+    Arregla escrituras comunes ANTES de normalizar:
+    - 'Marshall, Naji' -> 'Naji Marshall'; 'Jimmy Butler, III' -> 'Jimmy Butler'
+    - 'N.Marshall' -> 'N Marshall' (inicial pegada al apellido)
+    """
+    texto = str(nombre).strip()
+    if "," in texto:
+        partes = [p.strip() for p in texto.split(",")]
+        partes = [p for p in partes if normalizar_nombre(p)]  # descarta sufijos sueltos
+        texto = f"{partes[1]} {partes[0]}" if len(partes) == 2 else " ".join(partes)
+    return re.sub(r"\b([^\W\d_])\.(?=[^\W\d_]{2,})", r"\1 ", texto)
+
+
+def _sugerir(clave, mapa_activos):
+    """
+    Claves de jugadores parecidas (apellido solo o errata). Son SOLO sugerencias:
+    nunca se aplican al reporte, solo se muestran para que las corrijas tú.
+    """
+    sugeridos = []
+    partes = clave.split()
+    if len(partes) == 1:
+        sugeridos += [k for k in mapa_activos if k.split()[-1:] == partes]
+    for k in difflib.get_close_matches(clave, list(mapa_activos), n=3, cutoff=0.85):
+        if k not in sugeridos:
+            sugeridos.append(k)
+    return sugeridos[:5]
+
+
 def _resolver_estado_nombre(nombre, mapa_activos):
     """
     Intenta resolver un nombre abreviado del reporte a su clave normalizada.
@@ -57,12 +88,13 @@ def _resolver_estado_nombre(nombre, mapa_activos):
     - estado: 'EXACTO', 'RESUELTO', 'AMBIGUO', 'SIN_COINCIDENCIA', 'SIN_LISTA'
     - clave_normalizada: la clave que se usaría en el reporte (normalizada o original)
     - nombre_candidato: nombre completo si se resolvió a uno solo
-    - candidatos: lista de nombres candidatos (para AMBIGUO)
+    - candidatos: claves candidatas. En AMBIGUO son los posibles jugadores; en
+      SIN_COINCIDENCIA son solo sugerencias (apellido solo, erratas) y NUNCA se aplican.
     """
     if not mapa_activos:
         return "SIN_LISTA", normalizar_nombre(nombre), nombre, []
 
-    clave = normalizar_nombre(nombre)
+    clave = normalizar_nombre(_preparar_nombre(nombre))
 
     # Regla 1: Nombre exacto en la lista
     if clave in mapa_activos:
@@ -86,10 +118,11 @@ def _resolver_estado_nombre(nombre, mapa_activos):
         elif len(candidatos_keys) >= 2:
             return "AMBIGUO", clave, None, candidatos_keys
         else:
-            return "SIN_COINCIDENCIA", clave, nombre, []
+            return "SIN_COINCIDENCIA", clave, nombre, _sugerir(clave, mapa_activos)
 
     # Regla 3: Cualquier otro nombre que no esté en la lista -> SIN_COINCIDENCIA
-    return "SIN_COINCIDENCIA", clave, nombre, []
+    # (con sugerencias; la clave NO cambia, así que la sugerencia no se aplica sola)
+    return "SIN_COINCIDENCIA", clave, nombre, _sugerir(clave, mapa_activos)
 
 
 # ---------------------------------------------------------------------------

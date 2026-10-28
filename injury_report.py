@@ -7,6 +7,7 @@ El reparto del volumen liberado lo hace engine.py con datos reales (proporcional
 tíros recientes de los compañeros), así que no hace falta mantener una matriz de suplentes.
 """
 import json
+import logging
 import os
 from datetime import datetime
 
@@ -115,6 +116,8 @@ def _leer():
     try:
         with open(ARCHIVO, encoding="utf-8") as f:
             datos = json.load(f)
+        if not isinstance(datos, dict):
+            return _vacio()
         datos.setdefault("reportes", {})
         datos.setdefault("minutos", {})
         datos.setdefault("actualizado", None)
@@ -139,7 +142,50 @@ def cargar_reporte():
     clave con estatus distintos, se queda el mas grave (OUT sobre QUESTIONABLE).
     """
     global _ultimas_resoluciones
+
+    # Leer el archivo raw para detectar estructuras inesperadas
+    # (archivo inexistente y JSON inválido quedan a cargo de _leer()
+    #  que no emite warning, según la regla "no cambian")
+    archivo_existe = os.path.exists(ARCHIVO)
     datos = _leer()
+
+    if not archivo_existe:
+        # File missing: ya no hace warning, retorna como siempre
+        pass
+    else:
+        # Intentar detectar si el JSON es "plano" sin la estructura esperada
+        try:
+            with open(ARCHIVO, encoding="utf-8") as f:
+                raw = f.read()
+            # Intentar hacer parse simple para verificar estructura
+            if not raw.strip():
+                # Archivo vacío o solo whitespace - JSON inválido efectivo
+                pass
+            else:
+                # Intentar parsear para ver si es JSON válido pero con forma rara
+                import json as _json
+                try:
+                    parsed = _json.loads(raw)
+                except _json.JSONDecodeError:
+                    # JSON inválido efectivo - no warning, lo maneja _leer()
+                    pass
+                else:
+                    # JSON válido: verificar que tenga la forma esperada
+                    reportes_esperados = (
+                        isinstance(parsed, dict)
+                        and isinstance(parsed.get("reportes"), dict)
+                    )
+                    if not reportes_esperados:
+                        logging.warning(
+                            "Archivo de lesiones %s: JSON válido pero la clave "
+                            "'reportes' no es un diccionario o está ausente",
+                            ARCHIVO
+                        )
+                        # Asegurar que datos['reportes'] sea un dict para no crashear después
+                        datos["reportes"] = {}
+        except (OSError, UnicodeDecodeError):
+            pass
+
     mapa_activos = _obtener_mapa_activos()
 
     if mapa_activos == {}:

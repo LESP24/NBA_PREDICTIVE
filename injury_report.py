@@ -18,6 +18,9 @@ ESTATUS_VALIDOS = ("OUT", "QUESTIONABLE", "ACTIVE")
 # OUT libera todo su volumen; QUESTIONABLE solo la mitad (puede jugar)
 PESO_VOLUMEN = {"OUT": 1.0, "QUESTIONABLE": 0.5}
 
+# Alias: estatus escritos a mano se normalizan aquí
+ALIAS_ESTATUS = {"DOUBTFUL": "OUT", "PROBABLE": "ACTIVE"}
+
 # ---------------------------------------------------------------------------
 # MAPA CACHEADO DE JUGADORES ACTIVOS (sin red)
 # ---------------------------------------------------------------------------
@@ -152,6 +155,10 @@ def cargar_reporte():
     reporte = {}
 
     for nombre, estatus in datos["reportes"].items():
+        # Limpiar espacios y pasar a mayúsculas, luego aplicar alias
+        estatus = estatus.strip().upper()
+        estatus = ALIAS_ESTATUS.get(estatus, estatus)
+
         estado, clave_resuelta, nombre_resuelto, candidatos = _resolver_estado_nombre(
             nombre, mapa_activos
         )

@@ -7,6 +7,7 @@ from engine import analizar_partido
 from formato import a_texto
 from pick_log import registrar_picks
 from utils import fecha_a_season
+from injury_report import cargar_reporte, resumen_resoluciones
 
 
 def fecha_objetivo():
@@ -36,6 +37,33 @@ def main():
     if not partidos:
         print("No hay juegos para esta fecha.")
         return
+
+    # Cargar reporte de lesiones y mostrar bloque de nombres
+    reporte, actualizado = cargar_reporte()
+    resoluciones = resumen_resoluciones()
+
+    print("\n📊 NOMBRES DEL REPORTE DE LESIONES:")
+    resueltos = []
+    no_aplicados = []
+    for r in resoluciones:
+        nombre_original, estatus, estado, clave, nombre_resuelto, candidatos = r
+        if estado == "RESUELTO":
+            resueltos.append((nombre_original, nombre_resuelto))
+        elif estado in ("AMBIGUO", "SIN_COINCIDENCIA"):
+            candidato_str = "; ".join(candidatos) if candidatos else ""
+            no_aplicados.append((nombre_original, candidato_str, estado))
+
+    # Mostrar resolutos
+    if resueltos:
+        print("  Resueltos:")
+        for original, resuelto in resueltos:
+            print(f"    {original} -> {resuelto}")
+
+    # Mostrar no aplicados
+    if no_aplicados:
+        print("  No aplicados:")
+        for original, candidatos_txt, estado in no_aplicados:
+            print(f"    {original} ({estado}) - candidatos: {candidatos_txt or ''}. ESCRÍBETE CON EL NOMBRE COMPLETO.")
 
     print("\n📅 CARTELERA DE PARTIDOS:")
     for i, j in enumerate(partidos):

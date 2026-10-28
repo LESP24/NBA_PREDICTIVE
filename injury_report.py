@@ -4,7 +4,7 @@ Reporte de lesiones del día, guardado en lesiones_del_dia.json (editable a mano
 produciría picks basados en información falsa.
 
 El reparto del volumen liberado lo hace engine.py con datos reales (proporcional a los
-tiros recientes de los compañeros), así que no hace falta mantener una matriz de suplentes.
+tíros recientes de los compañeros), así que no hace falta mantener una matriz de suplentes.
 """
 import json
 import os
@@ -17,6 +17,89 @@ ESTATUS_VALIDOS = ("OUT", "QUESTIONABLE", "ACTIVE")
 
 # OUT libera todo su volumen; QUESTIONABLE solo la mitad (puede jugar)
 PESO_VOLUMEN = {"OUT": 1.0, "QUESTIONABLE": 0.5}
+
+# ---------------------------------------------------------------------------
+# MAPA CACHEADO DE JUGADORES ACTIVOS (sin red)
+# ---------------------------------------------------------------------------
+_mapa_activos_cache = None
+
+
+def _obtener_mapa_activos():
+    """Devuelve {normalizar_nombre(full_name): full_name} desde nba_api, cacheado."""
+    global _mapa_activos_cache
+    if _mapa_activos_cache is not None:
+        return _mapa_activos_cache
+    try:
+        from nba_api.stats.static import players
+        activos = players.get_active_players()
+        _mapa_activos_cache = {normalizar_nombre(p["full_name"]): p["full_name"] for p in activos}
+        return _mapa_activos_cache
+    except Exception:
+        _mapa_activos_cache = {}
+        return {}
+
+
+def _max_severe(a, b):
+    """Devuelve el estatus más grave: OUT > QUESTIONABLE > ACTIVE."""
+    orden = {"OUT": 3, "QUESTIONABLE": 2, "ACTIVE": 1}
+    return a if orden.get(a, 0) >= orden.get(b, 0) else b
+
+
+def _resolver_estado_nombre(nombre, mapa_activos):
+    """
+    Intenta resolver un nombre abreviado del reporte a su clave normalizada.
+
+    Devuelve (estado, clave_normalizada, nombre_candidato, candidatos) donde:
+    - estado: 'EXACTO', 'RESUELTO', 'AMBIGUO', 'SIN_COINCIDENCIA', 'SIN_LISTA'
+    - clave_normalizada: la clave que se usaría en el reporte (normalizada o original)
+    - nombre_candidato: nombre completo si se resolvió a uno solo
+    - candidatos: lista de nombres candidatos (para AMBIGUO)
+    """
+    if not mapa_activos:
+        return "SIN_LISTA", normalizar_nombre(nombre), nombre, []
+
+    clave = normalizar_nombre(nombre)
+
+    # Regla 1: Nombre exacto en la lista
+    if clave in mapa_activos:
+        return "EXACTO", clave, nombre, []
+
+    # Regla 2: Primer token con UNA sola letra y al menos dos tokens
+    partes = clave.split()
+    if len(partes) >= 2 and len(partes[0]) == 1:
+        inicial = partes[0]
+        apellido = partes[-1]
+        candidatos_keys = []   # claves normalizadas que coinciden
+        candidatos_full = []     # nombres completos desde nba_api
+        for k, full in mapa_activos.items():
+            k_partes = k.split()
+            if len(k_partes) >= 2 and k_partes[-1] == apellido and k_partes[0].startswith(inicial):
+                candidatos_keys.append(k)
+                candidatos_full.append(full)
+
+        if len(candidatos_keys) == 1:
+            return "RESUELTO", candidatos_keys[0], candidatos_full[0], []
+        elif len(candidatos_keys) >= 2:
+            return "AMBIGUO", clave, None, candidatos_keys
+        else:
+            return "SIN_COINCIDENCIA", clave, nombre, []
+
+    # Regla 3: Cualquier otro nombre que no esté en la lista -> SIN_COINCIDENCIA
+    return "SIN_COINCIDENCIA", clave, nombre, []
+
+
+# ---------------------------------------------------------------------------
+# REGISTRO DE RESOLUCIONES DEL ULTIMO LLAMADO A cargar_reporte()
+# ---------------------------------------------------------------------------
+_ultimas_resoluciones = []
+
+
+def resumen_resoluciones():
+    """Devuelve registro de resoluciones del ultimo llamado a cargar_reporte.
+
+    Devuelve lista de tuplas: (nombre_original, estatus, estado, clave, nombre_resuelto, candidatos)
+    """
+    return list(_ultimas_resoluciones)
 
 
 def _vacio():
@@ -31,8 +114,9 @@ def _leer():
             datos = json.load(f)
         datos.setdefault("reportes", {})
         datos.setdefault("minutos", {})
+        datos.setdefault("actualizado", None)
         return datos
-    except (json.JSONDecodeError, OSError):
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError):
         return _vacio()
 
 
@@ -45,9 +129,42 @@ def _guardar(datos):
 
 
 def cargar_reporte():
-    """Devuelve ({nombre_normalizado: estatus}, fecha_de_actualizacion | None)."""
+    """
+    Devuelve ({nombre_normalizado: estatus}, fecha_de_actualizacion | None).
+
+    Aplica la resolucion de nombres al reporte. Si dos entradas terminan en la misma
+    clave con estatus distintos, se queda el mas grave (OUT sobre QUESTIONABLE).
+    """
+    global _ultimas_resoluciones
     datos = _leer()
-    reporte = {normalizar_nombre(n): e for n, e in datos["reportes"].items()}
+    mapa_activos = _obtener_mapa_activos()
+
+    if mapa_activos == {}:
+        # Lista de activos no disponible -> SIN_LISTA, reporte como antes
+        reporte = {normalizar_nombre(n): e for n, e in datos["reportes"].items()}
+        _ultimas_resoluciones = [
+            (n, e, "SIN_LISTA", normalizar_nombre(n), n, [])
+            for n, e in datos["reportes"].items()
+        ]
+        return reporte, datos["actualizado"]
+
+    resoluciones = []
+    reporte = {}
+
+    for nombre, estatus in datos["reportes"].items():
+        estado, clave_resuelta, nombre_resuelto, candidatos = _resolver_estado_nombre(
+            nombre, mapa_activos
+        )
+
+        resoluciones.append((nombre, estatus, estado, clave_resuelta, nombre_resuelto, candidatos))
+
+        # Aplicar a reporte, resolviendo colisiones con el estatus más grave
+        if clave_resuelta in reporte:
+            reporte[clave_resuelta] = _max_severe(reporte[clave_resuelta], estatus)
+        else:
+            reporte[clave_resuelta] = estatus
+
+    _ultimas_resoluciones = resoluciones
     return reporte, datos["actualizado"]
 
 

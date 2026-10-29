@@ -38,10 +38,19 @@ def _rival_de(matchup):
     return str(matchup).split()[-1]
 
 
+def contar_juegos_fuera(fecha_ultimo_juego, juegos_equipo, inicio_temporada):
+    """Partidos del equipo posteriores al último juego del jugador.
+    Si ese último juego es de una temporada anterior devuelve 0 (esa ausencia fue el verano).
+    juegos_equipo: [{'fecha': Timestamp, ...}] como los que devuelve get_juegos_recientes_equipo."""
+    if fecha_ultimo_juego is None or fecha_ultimo_juego < inicio_temporada:
+        return 0
+    return sum(1 for j in juegos_equipo if j["fecha"] > fecha_ultimo_juego)
+
+
 def proyectar_jugador(df, mercado, fecha, rival, es_local,
                       pace_factor=1.0, def_factor=1.0,
                       spread_abs=None, es_favorito=None, extra_puntos=0.0, minutos_max=None,
-                      ctx_tipo=None, pos_factor=1.0, minutos_extra=0.0):
+                      ctx_tipo=None, pos_factor=1.0, minutos_extra=0.0, juegos_fuera=0):
     """
     df: game log (más reciente primero) con GAME_DATE, MATCHUP, MIN, PF y la columna del mercado.
     pace_factor: ritmo esperado del partido relativo al habitual del jugador.
@@ -113,6 +122,9 @@ def proyectar_jugador(df, mercado, fecha, rival, es_local,
     if minutos_max is not None and minutos_proy > minutos_max:
         minutos_proy = float(minutos_max)
         flags.append(f"Límite de minutos ({minutos_max:g})")
+
+    if juegos_fuera >= P.REGRESO_JUEGOS_FUERA:
+        flags.append(f"Regreso de lesión ({juegos_fuera} juegos fuera)")
 
     # ---- Tasa por minuto ajustada --------------------------------------------
     f_rate = 1.0 + (P.FACTOR_LOCALIA if es_local else -P.FACTOR_LOCALIA)

@@ -93,6 +93,7 @@ VENTANA_PARTIDOS = 40          # partidos máximos usados para forma/tasas
 MIN_PARTIDOS = 5               # mínimo para proyectar
 MEDIA_VIDA_FORMA = 10          # partidos: el peso de un juego se reduce a la mitad cada N
 MEDIA_VIDA_MINUTOS = 5
+REGRESO_JUEGOS_FUERA = 3        # partidos del equipo sin jugar desde los cuales se avisa de regreso de lesión
 MINUTOS_MAX = 42.0
 HOT_STREAK_UMBRAL = 0.15       # últimos 5 vs promedio de la ventana (solo informativo)
 

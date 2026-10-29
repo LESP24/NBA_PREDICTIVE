@@ -10,6 +10,7 @@ ETAPA 5: tipo de juego (regular / play-in / playoffs) y lesiones de equipo (marc
 spread y defensa del rival), cada uno detrás de un interruptor en parametros.py.
 """
 import logging
+import pandas as pd
 
 import contexto
 import defensa_posicion
@@ -24,7 +25,7 @@ from injury_report import (cargar_limites, cargar_reporte, check_injury_status,
 from lineas_draftea import cargar_normalizado as cargar_draftea
 from lineas_draftea import cargar_partidos, normalizar_umbrales
 from odds_api import obtener_lineas_partido
-from projection import proyectar_jugador
+from projection import contar_juegos_fuera, proyectar_jugador
 from team_metrics import (contexto_liga, etiquetas_contexto, evaluar_debilidad_defensiva,
                           evaluar_defensa_equipo, proyectar_marcador)
 from utils import normalizar_nombre
@@ -384,6 +385,18 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                     proporcion = minutos_prom.get(c["clave"], 0) / suma_prom
                     minutos_extra_de[c["clave"]] = minutos_liberados * P.FRACCION_MINUTOS_REPARTIDOS * proporcion
 
+        # Aviso de regreso de lesión: partidos del equipo desde el último juego del jugador (solo informativo)
+        juegos_fuera_de = {}
+        try:
+            juegos_eq = get_juegos_recientes_equipo(eq["id"], fecha, season, incluir_playoffs=(tipo == "playoffs"))
+            inicio_temp = pd.Timestamp(int(season[:4]), 9, 1)
+            for c in candidatos:
+                jugados = c["df"][c["df"]["MIN"] > 0]
+                if not jugados.empty:
+                    juegos_fuera_de[c["clave"]] = contar_juegos_fuera(
+                        jugados["GAME_DATE"].iloc[0], juegos_eq, inicio_temp)
+        except Exception as e:
+            res["avisos"].append(f"No se pudo calcular el aviso de regreso de lesión de {eq['alias']} ({e}): se omite.")
         # Evaluar TODOS los mercados con línea
         for c in candidatos:
             res["jugadores_analizados"] += 1
@@ -394,7 +407,8 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                 base = dict(df=c["df"], mercado=mercado, fecha=fecha, rival=eq["rival"],
                             es_local=eq["es_local"], pace_factor=pace_factor, def_factor=def_factor,
                             spread_abs=abs(margen_ref), es_favorito=es_favorito,
-                            minutos_max=limites_minutos.get(c["clave"]), ctx_tipo=ctx_t)
+                            minutos_max=limites_minutos.get(c["clave"]), ctx_tipo=ctx_t,
+                            juegos_fuera=juegos_fuera_de.get(c["clave"], 0))
                 if dvp:
                     pf, _ = defensa_posicion.factor_posicion(dvp, c["pos"], P.MERCADOS[mercado]["cols"], mercado)
                     base["pos_factor"] = pf

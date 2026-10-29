@@ -95,12 +95,13 @@ class TestEstatusAlias(unittest.TestCase):
         self.assertEqual(reporte, {"john doe": "QUESTIONABLE"})
         self.assertEqual(injury_report.peso_volumen("QUESTIONABLE"), 0.5)
 
-    def test_estatus_desconocido_sin_cambio(self):
-        """Un estatus desconocido debe permanecer sin cambio."""
+    def test_estatus_desconocido_se_omite(self):
+        """Un estatus desconocido se omite del reporte (avisa en el log)."""
         reportes = {"John Doe": "DUDOSO"}
         self.escribir(reportes)
-        reporte, _ = self.cargar()
-        self.assertEqual(reporte, {"john doe": "DUDOSO"})
+        with self.assertLogs(level="WARNING"):
+            reporte, _ = self.cargar()
+        self.assertEqual(reporte, {})
 
     def test_mixto_en_misma_entrada(self):
         """Mezclar DOUBTFUL y PROBABLE en distintas entradas."""

@@ -219,6 +219,27 @@ def cargar_reporte():
         except (OSError, UnicodeDecodeError):
             pass
 
+    # Un estatus que no es texto (null, número, lista) no se puede interpretar:
+    # se avisa y esa entrada se omite, para que no lance AttributeError después.
+    reportes_validos = {}
+    for n, e in datos["reportes"].items():
+        if not isinstance(e, str):
+            logging.warning(
+                "Reporte de lesiones: estatus no es texto para %r (%r); se omite esa entrada.",
+                n, e
+            )
+            continue
+        normalizado = e.strip().upper()
+        normalizado = ALIAS_ESTATUS.get(normalizado, normalizado)
+        if normalizado not in ESTATUS_VALIDOS:
+            logging.warning(
+                "Reporte de lesiones: estatus desconocido para %r (%r); se omite esa entrada.",
+                n, e
+            )
+            continue
+        reportes_validos[n] = normalizado
+    datos["reportes"] = reportes_validos
+
     mapa_activos = _obtener_mapa_activos()
 
     if mapa_activos == {}:
@@ -261,6 +282,7 @@ def listar_reporte():
 
 def set_injury_status(nombre, estatus):
     estatus = estatus.upper()
+    estatus = ALIAS_ESTATUS.get(estatus, estatus)
     if estatus not in ESTATUS_VALIDOS:
         raise ValueError(f"Estatus inválido: {estatus}. Usa OUT, QUESTIONABLE o ACTIVE.")
 

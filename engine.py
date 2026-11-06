@@ -253,6 +253,18 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
             if usa_onoff:
                 res["factores_activos"].append("onoff")
 
+    if not P.USAR_LESIONES_EQUIPO:
+        try:
+            n_bajas = {alias_de[tid]: sum(1 for _ in lesionados_del_roster(roster_t, reporte))
+                       for tid, roster_t in rosters.items()}
+            if any(n > 0 for n in n_bajas.values()):
+                detalle_bajas = ", ".join(f"{a}: {n}" for a, n in n_bajas.items() if n > 0)
+                res["avisos"].append(
+                    f"Marcador, total y spread SIN ajuste por bajas ({detalle_bajas}). "
+                    "No son comparables con líneas de casino, que sí las incorporan.")
+        except Exception as e:
+            res["avisos"].append(f"No se pudo contar las bajas del equipo ({e}): se omite.")
+
     # Descanso, viaje y altitud: solo mueven el marcador/total/spread (no la defensa del rival ni los jugadores)
     perdidas_viaje = {juego["homeId"]: 0.0, juego["awayId"]: 0.0}
     if P.USAR_DESCANSO_VIAJE:

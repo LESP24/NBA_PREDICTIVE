@@ -136,7 +136,8 @@ def registrar_picks(res):
 def registrar_lineas(res):
     """
     Guarda TODAS las líneas analizadas de un partido (res["lineas"]), con o sin pick.
-    Reemplaza la versión anterior del mismo partido mientras no tenga valor_real.
+    Reemplaza la versión anterior del mismo partido mientras no tenga resultado
+    (valor_real y minutos_real vacíos; un jugador que no jugó queda con minutos_real = 0).
     Devuelve cuántas filas guardó.
     """
     lineas = list(res.get("lineas") or [])
@@ -145,7 +146,8 @@ def registrar_lineas(res):
     filas = [{k: l.get(k) for k in CAMPOS_LINEA} for l in lineas]
     conn = _conectar()
     with conn:
-        conn.execute("DELETE FROM lineas WHERE fecha=? AND away=? AND home=? AND valor_real IS NULL",
+        conn.execute("DELETE FROM lineas WHERE fecha=? AND away=? AND home=? "
+                     "AND valor_real IS NULL AND minutos_real IS NULL",
                      (res["fecha"], res["away"], res["home"]))
         conn.executemany(
             """INSERT INTO lineas (fecha, away, home, equipo, jugador, jugador_id, mercado, linea,
@@ -234,6 +236,59 @@ def actualizar_resultados(fecha=None):
                 resultado = _resolver(f["direccion"], f["linea"], valor)
                 conn.execute("UPDATE picks SET resultado=?, valor_real=? WHERE id=?",
                              (resultado, valor, f["id"]))
+            actualizados += 1
+    conn.close()
+    return actualizados
+
+
+def actualizar_resultados_lineas(fecha=None):
+    """
+    Llena valor_real y minutos_real de las líneas pendientes de partidos ya jugados.
+    Si el jugador no jugó queda minutos_real = 0 y valor_real vacío (no cuenta en comparaciones).
+    Si la consulta falla, la fila sigue pendiente. Devuelve cuántas líneas se resolvieron.
+    """
+    from fetch_data import get_resultado_jugador    # import tardío: solo se necesita aquí
+
+    hoy = str(date.today())
+    conn = _conectar()
+    pendiente = "valor_real IS NULL AND minutos_real IS NULL"
+    if fecha:
+        filas = conn.execute(f"SELECT * FROM lineas WHERE {pendiente} AND fecha=?", (fecha,)).fetchall()
+    else:
+        filas = conn.execute(f"SELECT * FROM lineas WHERE {pendiente} AND fecha<?", (hoy,)).fetchall()
+
+    cache_min, cache_val, actualizados = {}, {}, 0
+    with conn:
+        for f in filas:
+            clave_min = (f["jugador_id"], f["fecha"])
+            if clave_min not in cache_min:
+                try:
+                    cache_min[clave_min] = get_resultado_jugador(f["jugador_id"], f["fecha"], "MIN")
+                except Exception:
+                    cache_min[clave_min] = "ERROR"
+            minutos = cache_min[clave_min]
+            if minutos == "ERROR":
+                continue
+
+            if minutos is None or minutos <= 0:
+                if f["fecha"] >= hoy:
+                    continue   # el partido aún no se juega o no hay dato
+                conn.execute("UPDATE lineas SET minutos_real=0 WHERE id=?", (f["id"],))
+                actualizados += 1
+                continue
+
+            col = tuple(P.MERCADOS[f["mercado"]]["cols"])
+            clave_val = (f["jugador_id"], f["fecha"], col)
+            if clave_val not in cache_val:
+                try:
+                    cache_val[clave_val] = get_resultado_jugador(f["jugador_id"], f["fecha"], col)
+                except Exception:
+                    cache_val[clave_val] = "ERROR"
+            valor = cache_val[clave_val]
+            if valor == "ERROR" or valor is None:
+                continue
+            conn.execute("UPDATE lineas SET valor_real=?, minutos_real=? WHERE id=?",
+                         (valor, float(minutos), f["id"]))
             actualizados += 1
     conn.close()
     return actualizados
@@ -387,6 +442,7 @@ if __name__ == "__main__":
 
     if comando == "resultados":
         print(f"Resultados actualizados: {actualizar_resultados(fecha_arg)}")
+        print(f"Líneas con resultado: {actualizar_resultados_lineas(fecha_arg)}")
     elif comando == "cierre":
         print(f"Líneas de cierre guardadas: {actualizar_cierres(fecha_arg)}")
     elif comando == "resumen":

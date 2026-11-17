@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 from daily_schedule import get_daily_games
 from engine import analizar_partido
 from formato import a_texto
-from pick_log import registrar_picks
+from pick_log import registrar_lineas, registrar_picks
 from utils import fecha_a_season
 from injury_report import cargar_reporte, resumen_resoluciones
 
@@ -87,6 +87,13 @@ def main():
 
     res = analizar_partido(juego, fecha, fecha_a_season(fecha), total_manual=total_manual, progreso=print)
     print("\n" + a_texto(res))
+
+    # Las líneas analizadas se guardan SIEMPRE (con o sin picks): sin esto no hay forma de medir el modelo
+    # contra la línea del casino sin sesgo de selección.
+    try:
+        print(f"📈 {registrar_lineas(res)} líneas analizadas guardadas en el registro de líneas (picks.db)")
+    except Exception as e:
+        print(f"⚠️ No se pudieron guardar las líneas analizadas: {e}")
 
     if (res["picks"] or res["picks_partido"]) and input("\n¿Guardar estas jugadas en el registro? [S/n]: ").strip().lower() != "n":
         print(f"🗂️ {registrar_picks(res)} jugadas guardadas en picks.db")

@@ -10,6 +10,10 @@ ETAPA 5: tipo de juego (regular / play-in / playoffs) y lesiones de equipo (marc
 spread y defensa del rival), cada uno detrás de un interruptor en parametros.py.
 """
 import logging
+import os
+import subprocess
+from functools import lru_cache
+
 import pandas as pd
 
 import contexto
@@ -17,7 +21,7 @@ import defensa_posicion
 import parametros as P
 import viaje
 from edge_model import (escalera_multiplicadores, evaluar_lados, evaluar_linea, evaluar_umbral,
-                        phi, probabilidades)
+                        phi, probabilidades, quitar_vig)
 from fetch_data import (get_defensa_posicion, get_gamelog_extendido, get_juegos_recientes_equipo,
                         get_onoff_equipo, get_player_id, get_team_roster)
 from injury_report import (cargar_limites, cargar_reporte, check_injury_status,
@@ -47,6 +51,44 @@ def _min_reciente(df, n=10):
     if jugados.empty:
         return 0.0
     return float(jugados.head(n)["MIN"].mean())
+
+
+@lru_cache(maxsize=1)
+def _version_codigo():
+    """Hash corto del commit actual; agrega '+local' si hay cambios sin confirmar en archivos con
+    seguimiento (los archivos nuevos sin seguimiento no cuentan). 'desconocida' si git no responde."""
+    carpeta = os.path.dirname(os.path.abspath(__file__))
+    try:
+        h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=carpeta, capture_output=True,
+                           text=True, timeout=5, check=True).stdout.strip()
+        sucio = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=carpeta,
+                               capture_output=True, text=True, timeout=5, check=True).stdout.strip()
+    except Exception:
+        return "desconocida"
+    if not h:
+        return "desconocida"
+    return h + ("+local" if sucio else "")
+
+
+def _armar_linea(juego, equipo, nombre, pid, mercado, casino, proy, dist, n_out, pick, tipo):
+    """Fila para el registro de TODAS las líneas analizadas (con o sin pick)."""
+    p_o, p_u, _ = probabilidades(proy["media"], proy["sigma"], casino["linea"], dist)
+    prob_modelo_over = p_o / (p_o + p_u) if (p_o + p_u) > 0 else None
+    try:
+        prob_justa_over = quitar_vig(casino.get("over"), casino.get("under"))[0]
+    except (ValueError, TypeError):
+        prob_justa_over = None
+    return {
+        "fecha": juego["fecha"], "away": juego["awayAlias"], "home": juego["homeAlias"],
+        "equipo": equipo, "jugador": nombre, "jugador_id": pid, "mercado": mercado,
+        "linea": casino["linea"], "precio_over": casino.get("over"), "precio_under": casino.get("under"),
+        "proyeccion": proy["media"], "sigma": proy["sigma"], "minutos_proy": proy["minutos_proy"],
+        "prob_modelo_over": prob_modelo_over, "prob_justa_over": prob_justa_over,
+        "flags": " | ".join(proy["flags"]) if proy["flags"] else None,
+        "companeros_out": n_out, "ajuste_bajas": int(bool(P.AJUSTAR_MINUTOS_POR_BAJAS)),
+        "version": _version_codigo(), "tipo_juego": tipo,
+        "es_pick": 1 if pick else 0, "direccion_pick": pick["direccion"] if pick else None,
+    }
 
 
 def armar_parlay(picks):
@@ -161,7 +203,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
     res = {
         "fecha": fecha, "season": season, "away": away, "home": home,
         "lineas_partido": {}, "proyeccion": None, "equipos": {}, "contexto": [],
-        "lesiones": [], "picks": [], "picks_partido": [], "draftea_partido_capturado": False,
+        "lesiones": [], "picks": [], "picks_partido": [], "lineas": [], "draftea_partido_capturado": False,
         "parlays": {}, "avisos": [],
         "jugadores_analizados": 0, "reporte_lesiones_actualizado": None,
         "tipo_juego": "regular", "impacto_equipo": {}, "impacto_viaje": {}, "factores_activos": [],
@@ -437,6 +479,7 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                     if proy_j:
                         cand = evaluar_linea(proy_j["media"], proy_j["sigma"], casino["linea"], dist,
                                              casino.get("over"), casino.get("under"))
+                        pick_casino = None
                         if cand:
                             pick = _armar_pick(juego, eq["alias"], c["nombre"], c["clave"], c["pid"],
                                                mercado, "Oficial", casino["linea"], cand, proy_j)
@@ -453,6 +496,9 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                             mercado_nombre = P.MERCADOS.get(mercado, {}).get("nombre", "")
                             if not (mercado_nombre in P.MERCADOS_SOLO_OVER and pick["direccion"] == "UNDER"):
                                 res["picks"].append(pick)
+                                pick_casino = pick
+                        res["lineas"].append(_armar_linea(juego, eq["alias"], c["nombre"], c["pid"], mercado,
+                                                          casino, proy_j, dist, n_out, pick_casino, tipo))
 
                 umbrales = normalizar_umbrales(c["draftea"].get(mercado))
                 if umbrales:

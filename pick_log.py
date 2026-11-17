@@ -44,6 +44,29 @@ CREATE TABLE IF NOT EXISTS picks (
 COLUMNAS_NUEVAS = {"tipo_juego": "TEXT", "factores": "TEXT",
                    "minutos_proy": "REAL", "flags": "TEXT", "ajuste_bajas": "INTEGER", "companeros_out": "INTEGER"}
 
+# Todas las líneas analizadas (no solo los picks): permite comparar modelo vs línea sin sesgo de selección
+SCHEMA_LINEAS = """
+CREATE TABLE IF NOT EXISTS lineas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    creado TEXT DEFAULT CURRENT_TIMESTAMP,
+    fecha TEXT NOT NULL,
+    away TEXT, home TEXT, equipo TEXT,
+    jugador TEXT NOT NULL, jugador_id INTEGER,
+    mercado TEXT NOT NULL, linea REAL NOT NULL,
+    precio_over REAL, precio_under REAL,
+    proyeccion REAL, sigma REAL, minutos_proy REAL,
+    prob_modelo_over REAL, prob_justa_over REAL,
+    flags TEXT, companeros_out INTEGER, ajuste_bajas INTEGER,
+    version TEXT, tipo_juego TEXT,
+    es_pick INTEGER, direccion_pick TEXT,
+    valor_real REAL, minutos_real REAL
+)
+"""
+CAMPOS_LINEA = ("fecha", "away", "home", "equipo", "jugador", "jugador_id", "mercado", "linea",
+                "precio_over", "precio_under", "proyeccion", "sigma", "minutos_proy",
+                "prob_modelo_over", "prob_justa_over", "flags", "companeros_out", "ajuste_bajas",
+                "version", "tipo_juego", "es_pick", "direccion_pick")
+
 FACTORES_RESUMEN = ("lesiones_equipo", "onoff", "descanso_viaje", "defensa_posicion")
 
 CAMPOS_PICK = ("fecha", "away", "home", "equipo", "jugador", "jugador_id", "mercado", "direccion",
@@ -64,6 +87,7 @@ def _conectar():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute(SCHEMA)
+    conn.execute(SCHEMA_LINEAS)
     _migrar(conn)
     return conn
 
@@ -104,6 +128,34 @@ def registrar_picks(res):
                        :fuente, :linea, :precio, :proyeccion, :sigma, :prob_modelo, :prob_justa,
                        :prob_final, :edge, :ev, :tipo_juego, :factores,
                       :minutos_proy, :flags, :ajuste_bajas, :companeros_out)""",
+            filas)
+    conn.close()
+    return len(filas)
+
+
+def registrar_lineas(res):
+    """
+    Guarda TODAS las líneas analizadas de un partido (res["lineas"]), con o sin pick.
+    Reemplaza la versión anterior del mismo partido mientras no tenga valor_real.
+    Devuelve cuántas filas guardó.
+    """
+    lineas = list(res.get("lineas") or [])
+    if not lineas:
+        return 0
+    filas = [{k: l.get(k) for k in CAMPOS_LINEA} for l in lineas]
+    conn = _conectar()
+    with conn:
+        conn.execute("DELETE FROM lineas WHERE fecha=? AND away=? AND home=? AND valor_real IS NULL",
+                     (res["fecha"], res["away"], res["home"]))
+        conn.executemany(
+            """INSERT INTO lineas (fecha, away, home, equipo, jugador, jugador_id, mercado, linea,
+                                   precio_over, precio_under, proyeccion, sigma, minutos_proy,
+                                   prob_modelo_over, prob_justa_over, flags, companeros_out, ajuste_bajas,
+                                   version, tipo_juego, es_pick, direccion_pick)
+               VALUES (:fecha, :away, :home, :equipo, :jugador, :jugador_id, :mercado, :linea,
+                       :precio_over, :precio_under, :proyeccion, :sigma, :minutos_proy,
+                       :prob_modelo_over, :prob_justa_over, :flags, :companeros_out, :ajuste_bajas,
+                       :version, :tipo_juego, :es_pick, :direccion_pick)""",
             filas)
     conn.close()
     return len(filas)

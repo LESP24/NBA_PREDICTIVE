@@ -70,7 +70,8 @@ def _version_codigo():
     return h + ("+local" if sucio else "")
 
 
-def _armar_linea(juego, equipo, nombre, pid, mercado, casino, proy, dist, n_out, pick, tipo):
+def _armar_linea(juego, equipo, nombre, pid, mercado, casino, proy, dist, n_out, pick, tipo,
+                 minutos_lib=0.0, tiros_lib=0.0):
     """Fila para el registro de TODAS las líneas analizadas (con o sin pick)."""
     p_o, p_u, _ = probabilidades(proy["media"], proy["sigma"], casino["linea"], dist)
     prob_modelo_over = p_o / (p_o + p_u) if (p_o + p_u) > 0 else None
@@ -88,6 +89,7 @@ def _armar_linea(juego, equipo, nombre, pid, mercado, casino, proy, dist, n_out,
         "companeros_out": n_out, "ajuste_bajas": int(bool(P.AJUSTAR_MINUTOS_POR_BAJAS)),
         "version": _version_codigo(), "tipo_juego": tipo,
         "es_pick": 1 if pick else 0, "direccion_pick": pick["direccion"] if pick else None,
+        "minutos_liberados": round(minutos_lib, 1), "tiros_liberados": round(tiros_lib, 1),
     }
 
 
@@ -498,7 +500,8 @@ def analizar_partido(juego, fecha, season, total_manual=None, progreso=None):
                                 res["picks"].append(pick)
                                 pick_casino = pick
                         res["lineas"].append(_armar_linea(juego, eq["alias"], c["nombre"], c["pid"], mercado,
-                                                          casino, proy_j, dist, n_out, pick_casino, tipo))
+                                                          casino, proy_j, dist, n_out, pick_casino, tipo,
+                                                          minutos_liberados, tiros_liberados))
 
                 umbrales = normalizar_umbrales(c["draftea"].get(mercado))
                 if umbrales:

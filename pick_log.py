@@ -59,13 +59,17 @@ CREATE TABLE IF NOT EXISTS lineas (
     flags TEXT, companeros_out INTEGER, ajuste_bajas INTEGER,
     version TEXT, tipo_juego TEXT,
     es_pick INTEGER, direccion_pick TEXT,
-    valor_real REAL, minutos_real REAL
+    valor_real REAL, minutos_real REAL,
+    minutos_liberados REAL, tiros_liberados REAL
 )
 """
+# Columnas agregadas después de crear la tabla: se añaden solas a un picks.db existente
+COLUMNAS_NUEVAS_LINEAS = {"minutos_liberados": "REAL", "tiros_liberados": "REAL"}
 CAMPOS_LINEA = ("fecha", "away", "home", "equipo", "jugador", "jugador_id", "mercado", "linea",
                 "precio_over", "precio_under", "proyeccion", "sigma", "minutos_proy",
                 "prob_modelo_over", "prob_justa_over", "flags", "companeros_out", "ajuste_bajas",
-                "version", "tipo_juego", "es_pick", "direccion_pick")
+                "version", "tipo_juego", "es_pick", "direccion_pick",
+                "minutos_liberados", "tiros_liberados")
 
 FACTORES_RESUMEN = ("lesiones_equipo", "onoff", "descanso_viaje", "defensa_posicion")
 
@@ -80,6 +84,10 @@ def _migrar(conn):
     for nombre, tipo in COLUMNAS_NUEVAS.items():
         if nombre not in existentes:
             conn.execute(f"ALTER TABLE picks ADD COLUMN {nombre} {tipo}")
+    existentes_l = {r["name"] for r in conn.execute("PRAGMA table_info(lineas)").fetchall()}
+    for nombre, tipo in COLUMNAS_NUEVAS_LINEAS.items():
+        if existentes_l and nombre not in existentes_l:   # solo si la tabla lineas existe
+            conn.execute(f"ALTER TABLE lineas ADD COLUMN {nombre} {tipo}")
     conn.commit()
 
 
@@ -153,11 +161,13 @@ def registrar_lineas(res):
             """INSERT INTO lineas (fecha, away, home, equipo, jugador, jugador_id, mercado, linea,
                                    precio_over, precio_under, proyeccion, sigma, minutos_proy,
                                    prob_modelo_over, prob_justa_over, flags, companeros_out, ajuste_bajas,
-                                   version, tipo_juego, es_pick, direccion_pick)
+                                   version, tipo_juego, es_pick, direccion_pick,
+                                   minutos_liberados, tiros_liberados)
                VALUES (:fecha, :away, :home, :equipo, :jugador, :jugador_id, :mercado, :linea,
                        :precio_over, :precio_under, :proyeccion, :sigma, :minutos_proy,
                        :prob_modelo_over, :prob_justa_over, :flags, :companeros_out, :ajuste_bajas,
-                       :version, :tipo_juego, :es_pick, :direccion_pick)""",
+                       :version, :tipo_juego, :es_pick, :direccion_pick,
+                       :minutos_liberados, :tiros_liberados)""",
             filas)
     conn.close()
     return len(filas)

@@ -1,0 +1,33 @@
+RESUMEN FASE 1 - Integración de calibración NBA
+
+ARCHIVOS TOQUADOS:
+1. engine.py
+   - Line 25: from calibracion import evaluar_linea as evaluar_estres
+   - ~Linea 483: Llama a evaluar_estres después de evaluar_linea (picks de casino)
+   - ~Linea 546: Llama a evaluar_estres después de evaluar_linea (picks Draftea)
+   - Almacena en el pick: min_estres, p_estres, p_calibrada, motivos_filtro
+   - Inicializa variables en None para evitar UnboundLocalError
+
+2. formato.py
+   - Agregó _formatea_estres(p): muestra "Estrés: 35 min → 58% | calibrada 65% | cuota mínima 1.54x"
+   - Modificó _linea_pick(p) para agregar la información de estrés bajo la jugada
+
+RESULTADOS DE PRUEBAS:
+- 264 tests pasan (igual que antes de los cambios)
+- 7 errors pre-existentes (no fueron introducidos por estos cambios - son problemas de variables unbound en bloqueos Draftea que ya existían en el código original)
+- Los picks y parlay se mantienen idénticos a la versión anterior - no se descartaron picks ni se modificó el parlay
+
+MAPA DE NOMBRES DE MERCADO:
+- player_points  → "Puntos"
+- player_assists → "Asistencias"  
+- player_rebounds → "Rebotes"
+- player_threes  → "Triples"
+- player_steals  → "Robos"
+- player_blocks  → "Bloqueos"
+
+ESTADO FASE 1: COMPLETADO
+- Import calibración con alias evaluar_estres ✓
+- Llama a evaluar_estres en los 2 puntos de engine.py ✓
+- Guarda min_estres, p_estres, p_calibrada, motivos_filtro en los picks ✓
+- No cambia qué picks salen ni el parlay ✓
+- El formato muestra el estrés bajo cada jugada ✓

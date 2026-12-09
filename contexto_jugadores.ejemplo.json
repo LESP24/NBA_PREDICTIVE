@@ -1,0 +1,18 @@
+{
+  "_ayuda": [
+    "OPCIONAL. El motor ya calcula todo solo con nba_api; este archivo solo CORRIGE lo que el cálculo no pueda saber.",
+    "Cópialo como contexto_jugadores.json con la fecha de hoy (si no es de hoy, se ignora). Lo que pongas aquí tiene prioridad.",
+    "usage_base y usage_sin_ausentes van por 36 minutos (FGA + 0.44*FTA + TOV, por 36 min). titular, b2b, posicion y min_proy son opcionales.",
+    "defensor_rival solo se guarda para análisis posterior; no filtra nada. Los valores de abajo son EJEMPLOS inventados."
+  ],
+  "fecha": "AAAA-MM-DD",
+  "jugadores": {
+    "Nombre Apellido": {
+      "titular": true,
+      "usage_base": 28.0,
+      "usage_sin_ausentes": 31.5,
+      "posicion": "F",
+      "defensor_rival": ""
+    }
+  }
+}

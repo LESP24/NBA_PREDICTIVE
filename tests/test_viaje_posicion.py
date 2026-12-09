@@ -18,6 +18,7 @@ import team_metrics
 import viaje
 import test_contexto as TC
 from utils import normalizar_nombre
+from sin_calibracion import sin_calibracion
 
 FECHA = "2026-11-10"
 
@@ -162,6 +163,7 @@ class TestDefensaPosicion(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
+@sin_calibracion()
 class TestMotorViajePosicion(unittest.TestCase):
     def aplicar(self, **kw):
         return TC.TestMotorContexto.aplicar(self, **kw)

@@ -1,0 +1,58 @@
+﻿==========================================
+­ƒÅÇ MOTOR PREDICTIVO NBA (CONSOLA)
+==========================================
+Buscando partidos para la fecha: 2026-11-24
+
+­ƒôè NOMBRES DEL REPORTE DE LESIONES:
+
+­ƒôà CARTELERA DE PARTIDOS:
+[1] DET (Visitante) vs ORL (Local)
+[2] BOS (Visitante) vs WAS (Local)
+[3] DAL (Visitante) vs DEN (Local)
+
+­ƒæë N├║mero del partido a analizar (o 'q' para salir): Total de Vegas manual (Enter para usar el de la API): Descargando l├¡neas de los casinosÔÇª
+Calculando m├®tricas de equiposÔÇª
+Analizando jugadores de ORLÔÇª
+Analizando jugadores de DETÔÇª
+
+­ƒÅÇ DET @ ORL ÔÇö 2026-11-24
+
+­ƒÅƒ´©Å PROYECCI├ôN DEL PARTIDO
+Marcador: ORL 109.2 - 110.5 DET
+Total: 219.7 | Favorito: DET por 1.3
+Total Vegas 213.5 ÔåÆ OVER
+Spread Vegas ORL +1.5 ÔåÆ sin valor
+ÔÇó Ataque de ORL: SIN DEBILIDAD CLARA (no hay un hueco evidente en 2P ni en 3P) (rival permite 52.4% en 2P, 32.5% en 3P)
+ÔÇó Ataque de DET: PER├ìMETRO D├ëBIL (priorizar bases y escoltas tiradores) (rival permite 53.1% en 2P, 38.7% en 3P)
+
+­ƒÄ░ JUGADAS CASINO (referencia) (7 encontradas)
+ÔÇó Tristan da Silva | Puntos OVER 10.5 | proy 13.53 (28.7 min) | prob 59% | cuota 1.89 | edge +9.9pp | EV +12.3%
+    Ôå│ H2H vs DET (4j): +7%
+    Ôå│ En Draftea deber├¡a pagar al menos: 6.5+ (81%) ÔåÆ 1.29x | 7.5+ (76%) ÔåÆ 1.37x | 8.5+ (71%) ÔåÆ 1.47x | 9.5+ (66%) ÔåÆ 1.60x | 10.5+ (59%) ÔåÆ 1.77x | 11.5+ (53%) ÔåÆ 1.98x
+ÔÇó Kevin Huerter | Rebotes UNDER 3.5 | proy 3.18 (29.6 min) | prob 56% | cuota 1.88 | edge +5.7pp | EV +4.7%
+    Ôå│ H2H vs ORL (4j): +3%; ­ƒöÑ Hot streak
+    Ôå│ En Draftea deber├¡a pagar al menos: menos de 7.5 (96%) ÔåÆ 1.09x | menos de 6.5 (92%) ÔåÆ 1.14x | menos de 5.5 (84%) ÔåÆ 1.24x | menos de 4.5 (72%) ÔåÆ 1.45x | menos de 3.5 (56%) ÔåÆ 1.89x | menos de 2.5 (36%) ÔåÆ 2.93x
+ÔÇó Desmond Bane | Puntos OVER 17.5 | proy 19.21 (34.2 min) | prob 55% | cuota 1.88 | edge +5.4pp | EV +4.2%
+    Ôå│ H2H vs DET (4j): +4%
+    Ôå│ En Draftea deber├¡a pagar al menos: 9.5+ (92%) ÔåÆ 1.14x | 11.5+ (86%) ÔåÆ 1.22x | 13.5+ (78%) ÔåÆ 1.34x | 15.5+ (68%) ÔåÆ 1.55x | 17.5+ (55%) ÔåÆ 1.89x | 19.5+ (43%) ÔåÆ 2.46x
+ÔÇó John Collins | Asistencias UNDER 1.5 | proy 0.8 (24.9 min) | prob 73% | cuota 1.43 | edge +7.5pp | EV +4.0%
+    Ôå│ En Draftea deber├¡a pagar al menos: menos de 5.5 (100%) ÔåÆ 1.05x | menos de 4.5 (99%) ÔåÆ 1.06x | menos de 3.5 (97%) ÔåÆ 1.08x | menos de 2.5 (90%) ÔåÆ 1.16x | menos de 1.5 (73%) ÔåÆ 1.44x | menos de 0.5 (39%) ÔåÆ 2.68x
+ÔÇó Jalen Suggs | Asistencias OVER 3.5 | proy 4.83 (28.6 min) | prob 61% | cuota 1.71 | edge +6.1pp | EV +3.9%
+    Ôå│ En Draftea deber├¡a pagar al menos: 0.5+ (97%) ÔåÆ 1.08x | 1.5+ (89%) ÔåÆ 1.17x | 2.5+ (77%) ÔåÆ 1.37x | 3.5+ (61%) ÔåÆ 1.73x | 4.5+ (45%) ÔåÆ 2.34x
+ÔÇó Isaiah Joe | Puntos OVER 9.5 | proy 11.32 (18.0 min) | prob 57% | cuota 1.76 | edge +4.3pp | EV +1.1%
+    Ôå│ H2H vs ORL (2j): +3%
+    Ôå│ En Draftea deber├¡a pagar al menos: 1.5+ (93%) ÔåÆ 1.13x | 3.5+ (88%) ÔåÆ 1.20x | 5.5+ (80%) ÔåÆ 1.31x | 7.5+ (70%) ÔåÆ 1.51x | 9.5+ (57%) ÔåÆ 1.83x | 11.5+ (45%) ÔåÆ 2.36x
+ÔÇó Paul Reed | Puntos OVER 9.5 | proy 10.5 (23.8 min) | prob 54% | cuota 1.85 | edge +3.7pp | EV +0.3%
+    Ôå│ Propenso a faltas (4.0/36); H2H vs ORL (4j): -8%; ­ƒöÑ Hot streak
+    Ôå│ En Draftea deber├¡a pagar al menos: 5.5+ (82%) ÔåÆ 1.29x | 6.5+ (76%) ÔåÆ 1.38x | 7.5+ (69%) ÔåÆ 1.52x | 8.5+ (62%) ÔåÆ 1.69x | 9.5+ (54%) ÔåÆ 1.94x | 10.5+ (46%) ÔåÆ 2.27x
+
+­ƒÄƒ´©Å PARLAY SUGERIDO (Oficial, 3 piernas)
+-> Tristan da Silva Puntos OVER 10.5
+-> Kevin Huerter Rebotes UNDER 3.5
+-> Desmond Bane Puntos OVER 17.5
+Prob. conjunta aprox.: 18% (asume piernas independientes; es optimista)
+
+(13 jugadores analizados)
+­ƒôê 46 l├¡neas analizadas guardadas en el registro de l├¡neas (picks.db)
+
+┬┐Guardar estas jugadas en el registro? [S/n]: 

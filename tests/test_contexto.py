@@ -16,6 +16,7 @@ import contexto
 import engine
 import fetch_data
 import formato
+from sin_calibracion import sin_red
 import injury_report
 import parametros as P
 import pick_log
@@ -162,6 +163,7 @@ def _df_con_gamescore(**kw):
     return df
 
 
+@sin_red()
 class TestMotorContexto(unittest.TestCase):
     def aplicar(self, reporte=None, juego_extra=None):
         dfs = {pid: _df_con_gamescore(**kw) for _, (pid, _, kw) in TM.JUGADORES.items()}
@@ -211,7 +213,7 @@ class TestMotorContexto(unittest.TestCase):
     def test_lesiones_de_equipo_bajan_el_margen_local(self):
         juego = self.aplicar(reporte={"Home Star": "OUT"})
         base = team_metrics.proyectar_marcador(101.0, 99.0, 116.0, 114.0, 118.0, 112.0)["margen_local"]
-        with mock.patch.object(P, "USAR_LESIONES_EQUIPO", False):
+        with mock.patch.object(P, "USAR_LESIONES_EQUIPO", False), mock.patch.object(P, "MARCADOR_CON_BAJAS", False):
             apagado = engine.analizar_partido(juego, TM.FECHA_PARTIDO, "2025-26")
         self.assertAlmostEqual(apagado["proyeccion"]["margen_local"], base, places=1)
         self.assertEqual(apagado["factores_activos"], [])

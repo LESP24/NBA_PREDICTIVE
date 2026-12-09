@@ -1,0 +1,79 @@
+﻿==========================================
+­ƒÅÇ MOTOR PREDICTIVO NBA (CONSOLA)
+==========================================
+Buscando partidos para la fecha: 2026-11-25
+
+­ƒôè NOMBRES DEL REPORTE DE LESIONES:
+
+­ƒôà CARTELERA DE PARTIDOS:
+[1] MIA (Visitante) vs PHI (Local)
+[2] CHI (Visitante) vs CHA (Local)
+[3] CLE (Visitante) vs NYK (Local)
+[4] MIN (Visitante) vs OKC (Local)
+[5] LAC (Visitante) vs MEM (Local)
+[6] BKN (Visitante) vs MIL (Local)
+[7] PHX (Visitante) vs HOU (Local)
+[8] SAC (Visitante) vs GSW (Local)
+[9] SAS (Visitante) vs POR (Local)
+
+­ƒæë N├║mero del partido a analizar (o 'q' para salir): Total de Vegas manual (Enter para usar el de la API): Descargando l├¡neas de los casinosÔÇª
+Calculando m├®tricas de equiposÔÇª
+Analizando jugadores de PHIÔÇª
+Analizando jugadores de MIAÔÇª
+
+­ƒÅÇ MIA @ PHI ÔÇö 2026-11-25
+
+­ƒÅƒ´©Å PROYECCI├ôN DEL PARTIDO
+Marcador: PHI 118.3 - 115.4 MIA
+Total: 233.6 | Favorito: PHI por 2.9
+Total Vegas 238.0 ÔåÆ UNDER
+Spread Vegas PHI -1.0 ÔåÆ sin valor
+ÔÇó Ataque de PHI: PER├ìMETRO D├ëBIL (priorizar bases y escoltas tiradores) (rival permite 55.2% en 2P, 38.3% en 3P)
+ÔÇó Ataque de MIA: SIN DEBILIDAD CLARA (no hay un hueco evidente en 2P ni en 3P) (rival permite 55.0% en 2P, 35.4% en 3P)
+
+ÔÜò´©Å LESIONES (reporte: 2026-11-23 17:51)
+ÔÇó Joel Embiid (PHI) OUT: libera ~15.2 tiros
+
+­ƒÄ░ JUGADAS CASINO (referencia) (6 encontradas)
+ÔÇó VJ Edgecombe | Asistencias OVER 3.5 | proy 5.38 (37.0 min) | prob 60% | cuota 2.05 | edge +14.2pp | EV +22.6%
+    Ôå│ +3 min por bajas; H2H vs MIA (2j): +2%; ­ƒöÑ Hot streak
+    Ôå│ En Draftea deber├¡a pagar al menos: 0.5+ (96%) ÔåÆ 1.10x | 1.5+ (87%) ÔåÆ 1.21x | 2.5+ (74%) ÔåÆ 1.42x | 3.5+ (60%) ÔåÆ 1.76x | 4.5+ (46%) ÔåÆ 2.31x
+    Ôå│ Estr├®s: 43 min ÔåÆ 83% | calibrada 50% | cuota m├¡nima 2.01x | ­ƒÆ░ con valor
+    Ôå│ ÔÜá´©Å el mercado da solo 45% a este lado; edge de 14.2pp: tramo donde el registro rindio peor
+ÔÇó Jaylen Brown | Puntos OVER 22.5 | proy 27.12 (33.4 min) | prob 60% | cuota 1.91 | edge +10.7pp | EV +13.8%
+    Ôå│ H2H vs MIA (4j): +8%
+    Ôå│ En Draftea deber├¡a pagar al menos: 14.5+ (87%) ÔåÆ 1.21x | 16.5+ (82%) ÔåÆ 1.28x | 18.5+ (75%) ÔåÆ 1.39x | 20.5+ (68%) ÔåÆ 1.55x | 22.5+ (60%) ÔåÆ 1.76x | 24.5+ (51%) ÔåÆ 2.07x
+    Ôå│ Estr├®s: 39 min ÔåÆ 84% | calibrada 50% | cuota m├¡nima 2.00x
+    Ôå│ ÔÜá´©Å Puntos OVER: 42.2% de acierto en 109 picks (ROI -21%); el mercado da solo 49% a este lado; edge de 10.7pp: tramo donde el registro rindio peor
+ÔÇó Tyrese Maxey | Asistencias OVER 5.5 | proy 6.71 (37.0 min) | prob 56% | cuota 1.98 | edge +8.6pp | EV +10.6%
+    Ôå│ +3 min por bajas; H2H vs MIA (3j): +8%
+    Ôå│ En Draftea deber├¡a pagar al menos: 1.5+ (97%) ÔåÆ 1.08x | 2.5+ (92%) ÔåÆ 1.15x | 3.5+ (82%) ÔåÆ 1.27x | 4.5+ (70%) ÔåÆ 1.50x | 5.5+ (56%) ÔåÆ 1.88x | 6.5+ (42%) ÔåÆ 2.51x
+    Ôå│ Estr├®s: 43 min ÔåÆ 77% | calibrada 50% | cuota m├¡nima 2.01x
+    Ôå│ ÔÜá´©Å el mercado da solo 47% a este lado; edge de 8.6pp: tramo donde el registro rindio peor
+ÔÇó VJ Edgecombe | Puntos OVER 13.5 | proy 16.11 (35.2 min) | prob 58% | cuota 1.86 | edge +7.2pp | EV +6.9%
+    Ôå│ En Draftea deber├¡a pagar al menos: 5.5+ (91%) ÔåÆ 1.15x | 7.5+ (85%) ÔåÆ 1.23x | 9.5+ (78%) ÔåÆ 1.35x | 11.5+ (68%) ÔåÆ 1.54x | 13.5+ (58%) ÔåÆ 1.82x | 15.5+ (46%) ÔåÆ 2.27x
+    Ôå│ Estr├®s: 41 min ÔåÆ 76% | calibrada 51% | cuota m├¡nima 1.96x
+    Ôå│ ÔÜá´©Å Puntos OVER: 42.2% de acierto en 109 picks (ROI -21%)
+ÔÇó LeBron James | Asistencias OVER 6.5 | proy 7.69 (34.6 min) | prob 55% | cuota 1.91 | edge +5.8pp | EV +4.5%
+    Ôå│ +3 min por bajas
+    Ôå│ En Draftea deber├¡a pagar al menos: 2.5+ (94%) ÔåÆ 1.12x | 3.5+ (87%) ÔåÆ 1.20x | 4.5+ (78%) ÔåÆ 1.35x | 5.5+ (67%) ÔåÆ 1.57x | 6.5+ (55%) ÔåÆ 1.92x | 7.5+ (43%) ÔåÆ 2.45x
+    Ôå│ Estr├®s: 41 min ÔåÆ 74% | calibrada 51% | cuota m├¡nima 1.98x
+    Ôå│ ÔÜá´©Å el mercado da solo 49% a este lado
+ÔÇó LeBron James | Triples UNDER 1.5 | proy 1.22 (34.6 min) | prob 64% | cuota 1.58 | edge +4.7pp | EV +1.0%
+    Ôå│ +3 min por bajas
+    Ôå│ En Draftea deber├¡a pagar al menos: menos de 5.5 (98%) ÔåÆ 1.07x | menos de 4.5 (96%) ÔåÆ 1.10x | menos de 3.5 (91%) ÔåÆ 1.16x | menos de 2.5 (81%) ÔåÆ 1.29x | menos de 1.5 (64%) ÔåÆ 1.64x | menos de 0.5 (36%) ÔåÆ 2.93x
+    Ôå│ Estr├®s: 41 min ÔåÆ 63% | calibrada 60% | cuota m├¡nima 1.67x
+
+­ƒÄƒ´©Å PARLAY SUGERIDO (Oficial, 2 piernas)
+-> VJ Edgecombe Asistencias OVER 3.5
+-> Jaylen Brown Puntos OVER 22.5
+Prob. conjunta aprox.: 36% (asume piernas independientes; es optimista)
+
+ÔÜá´©Å AVISOS
+ÔÇó Marcador, total y spread SIN ajuste por bajas (PHI: 1). No son comparables con l├¡neas de casino, que s├¡ las incorporan.
+ÔÇó Los casinos ya suelen incorporar lesiones conocidas: el volumen liberado solo se aplica a las l├¡neas de Draftea.
+
+(9 jugadores analizados)
+­ƒôê 32 l├¡neas analizadas guardadas en el registro de l├¡neas (picks.db)
+
+┬┐Guardar estas jugadas en el registro? [S/n]: 

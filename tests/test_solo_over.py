@@ -12,6 +12,7 @@ import pandas as pd
 import engine
 import parametros as P
 from utils import normalizar_nombre
+from sin_calibracion import sin_calibracion, sin_red
 
 FECHA = '2026-01-10'
 JUEGO = {'awayId': 1, 'awayAlias': 'GSW', 'homeId': 2, 'homeAlias': 'LAL', 'status': '7:30 pm'}
@@ -89,7 +90,7 @@ def correr(filtro, stl, blk, lineas=None, draftea=None, pts_scorer=22.0, reb_big
     original = P.MERCADOS_SOLO_OVER
     P.MERCADOS_SOLO_OVER = filtro
     try:
-        with mock.patch.object(engine, 'obtener_lineas_partido', return_value=(lineas, {})), \
+        with sin_red(), mock.patch.object(engine, 'obtener_lineas_partido', return_value=(lineas, {})), \
              mock.patch.object(engine, 'contexto_liga', return_value=CTX), \
              mock.patch.object(engine, 'evaluar_defensa_equipo', side_effect=lambda i, a, s: METRICAS[i]), \
              mock.patch.object(engine, 'evaluar_debilidad_defensiva',
@@ -107,6 +108,7 @@ def correr(filtro, stl, blk, lineas=None, draftea=None, pts_scorer=22.0, reb_big
         P.MERCADOS_SOLO_OVER = original
 
 
+@sin_calibracion()
 class TestSoloOver(unittest.TestCase):
 
     @staticmethod

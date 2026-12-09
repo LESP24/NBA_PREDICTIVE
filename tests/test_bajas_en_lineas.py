@@ -17,6 +17,7 @@ import engine
 import parametros as P
 import pick_log
 from utils import normalizar_nombre
+from sin_calibracion import sin_red
 
 FECHA = '2026-01-10'
 JUEGO = {'awayId': 1, 'awayAlias': 'GSW', 'homeId': 2, 'homeAlias': 'LAL', 'status': '7:30 pm'}
@@ -52,7 +53,7 @@ def correr(reporte):
         'Away Guard': {'mercados': {'player_points': _casino(19.5)}},
     }
     dfs = {102: hacer_df(pts=22.0), 103: hacer_df(minutos=30.0, fga=15.0), 201: hacer_df()}
-    with mock.patch.object(engine, 'obtener_lineas_partido', return_value=(lineas, {})), \
+    with sin_red(), mock.patch.object(engine, 'obtener_lineas_partido', return_value=(lineas, {})), \
          mock.patch.object(engine, 'contexto_liga', return_value=CTX), \
          mock.patch.object(engine, 'evaluar_defensa_equipo', side_effect=lambda i, a, s: METRICAS[i]), \
          mock.patch.object(engine, 'evaluar_debilidad_defensiva',
@@ -67,6 +68,7 @@ def correr(reporte):
         return engine.analizar_partido(JUEGO, FECHA, '2025-26')
 
 
+@sin_red()
 class TestBajasEnLineas(unittest.TestCase):
     def test_con_un_out_en_el_equipo_guarda_sus_minutos_y_tiros(self):
         res = correr({normalizar_nombre('Home Big'): 'OUT'})
@@ -93,6 +95,7 @@ class TestBajasEnLineas(unittest.TestCase):
         self.assertAlmostEqual(l['minutos_liberados'], 15.0, delta=1.0)
 
 
+@sin_red()
 class TestRegistroYMigracion(unittest.TestCase):
     def setUp(self):
         fd, self.tmp = tempfile.mkstemp(suffix='.db')

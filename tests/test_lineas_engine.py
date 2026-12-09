@@ -12,6 +12,7 @@ import pandas as pd
 import engine
 import parametros as P
 from utils import normalizar_nombre
+from sin_calibracion import sin_calibracion
 
 FECHA = '2026-01-10'
 JUEGO = {'awayId': 1, 'awayAlias': 'GSW', 'homeId': 2, 'homeAlias': 'LAL', 'status': '7:30 pm'}
@@ -70,6 +71,7 @@ def correr(filtro=('Robos', 'Bloqueos')):
         P.MERCADOS_SOLO_OVER = original
 
 
+@sin_calibracion()
 class TestLineasEngine(unittest.TestCase):
     def test_devuelve_todas_las_lineas_de_casino_analizadas(self):
         res = correr()

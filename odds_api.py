@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 import statistics
 import sys
 from collections import defaultdict
@@ -34,17 +35,33 @@ TRICODE_A_NOMBRE = {
 }
 
 
+_RE_API_KEY = re.compile(r"(api[_-]?key=)[^&\s'\")]+", re.IGNORECASE)
+
+
+def limpiar_secretos(texto):
+    """Quita la API key de cualquier texto antes de registrarlo o mostrarlo. Las excepciones de `requests` suelen
+    traer la URL completa (con ?apiKey=...), así que todo mensaje de error pasa por aquí."""
+    t = _RE_API_KEY.sub(r"\1***", str(texto))
+    return t.replace(API_KEY, "***") if API_KEY else t
+
+
+def creditos_por_partido():
+    """Créditos que cuesta consultar un partido: (mercados de jugador + mercados de partido) x regiones.
+    The Odds API cobra 1 crédito por mercado y por región en el endpoint de eventos individuales."""
+    return (len(MERCADOS_JUGADOR) + len(MERCADOS_PARTIDO)) * len(REGIONS.split(",")) * P.CREDITOS_POR_MERCADO_API
+
+
 def _get(url, params):
-    """GET con timeout y manejo de errores. Devuelve el JSON o None."""
+    """GET con timeout y manejo de errores. Devuelve el JSON o None. Nunca escribe la API key en un mensaje."""
     params = {**params, "apiKey": API_KEY}
     try:
         respuesta = requests.get(url, params=params, timeout=20)
     except requests.RequestException as e:
-        log.warning("Error de conexión con The Odds API: %s", e)
+        log.warning("Error de conexión con The Odds API: %s", limpiar_secretos(e))
         return None
 
     if respuesta.status_code != 200:
-        log.warning("Error de The Odds API (%s): %s", respuesta.status_code, respuesta.text)
+        log.warning("Error de The Odds API (%s): %s", respuesta.status_code, limpiar_secretos(respuesta.text))
         return None
 
     restantes = respuesta.headers.get("x-requests-remaining")

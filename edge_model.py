@@ -139,7 +139,8 @@ def media_implicita(p_over, sigma, linea, distribucion):
 
 
 def escalera_multiplicadores(
-    media, sigma, linea, distribucion, p_justa_over, lado="OVER", pasos=None
+    media, sigma, linea, distribucion, p_justa_over, lado="OVER", pasos=None,
+    peso_modelo=None, con_equilibrio=False
 ):
     """
     Para umbrales cercanos a la línea del casino calcula la probabilidad final y
@@ -150,6 +151,9 @@ def escalera_multiplicadores(
 
     p_justa_over es la probabilidad justa del casino de superar su línea. En cada
     umbral, la probabilidad de mercado se obtiene desplazando la distribución.
+
+    peso_modelo: peso del modelo en la mezcla (None = P.PESO_MODELO, como siempre).
+    con_equilibrio: agrega "mult_equilibrio" (1 / p_final: con menos que eso se pierde en promedio).
     """
     pasos = P.ESCALERA_PASOS if pasos is None else pasos
     paso = max(1, round(sigma / 4.0))
@@ -168,25 +172,32 @@ def escalera_multiplicadores(
         indice = 0 if es_over else 1
         p_mod = probabilidades(media, sigma, umbral, distribucion)[indice]
         p_mer = probabilidades(mu_mercado, sigma, umbral, distribucion)[indice]
-        p_fin = combinar_con_mercado(p_mod, p_mer, P.PESO_MODELO)
+        p_fin = combinar_con_mercado(p_mod, p_mer, P.PESO_MODELO if peso_modelo is None else peso_modelo)
         if p_fin <= 0:
             continue
-        filas.append({
+        fila = {
             "umbral": umbral,
             "lado": lado,
             "p_modelo": p_mod,
             "p_mercado": p_mer,
             "p_final": p_fin,
             "mult_min": (1.0 + P.EV_OBJETIVO_ESCALERA) / p_fin,
-        })
+        }
+        if con_equilibrio:
+            fila["mult_equilibrio"] = 1.0 / p_fin
+        filas.append(fila)
     return filas
 
 
-def evaluar_lados(modelo, precios):
+def evaluar_lados(modelo, precios, peso_modelo=None, edge_min=None):
     """
     Mercado de dos lados con precio en ambos.
     Quita el vig, mezcla modelo y mercado y devuelve la mejor jugada o None.
+    peso_modelo / edge_min: None = P.PESO_MODELO y P.EDGE_MIN como siempre; con valores, el edge y el
+    filtro salen de la probabilidad mezclada con ESE peso (p_final = mercado + k * (modelo - mercado)).
     """
+    peso = P.PESO_MODELO if peso_modelo is None else peso_modelo
+    minimo = P.EDGE_MIN if edge_min is None else edge_min
     lados = list(modelo)
     if len(lados) != 2 or any(lado not in precios for lado in lados):
         return None
@@ -201,10 +212,10 @@ def evaluar_lados(modelo, precios):
         p_modelo = float(modelo[lado])
         if not math.isfinite(p_modelo) or not 0.0 <= p_modelo <= 1.0:
             continue
-        p_fin = combinar_con_mercado(p_modelo, justa[lado], P.PESO_MODELO)
+        p_fin = combinar_con_mercado(p_modelo, justa[lado], peso)
         edge = p_fin - justa[lado]
         ev = valor_esperado(p_fin, precios[lado])
-        if edge >= P.EDGE_MIN and p_fin >= P.PROB_MIN and ev > 0:
+        if edge >= minimo and p_fin >= P.PROB_MIN and ev > 0:
             candidatos.append({
                 "direccion": lado,
                 "precio": precios[lado],
@@ -221,11 +232,13 @@ def evaluar_lados(modelo, precios):
     return max(candidatos, key=lambda c: c["calidad"])
 
 
-def evaluar_umbral(p_modelo, precio):
+def evaluar_umbral(p_modelo, precio, p_mercado=None, peso_modelo=None, edge_min=None):
     """
     Umbral de un solo lado con multiplicador.
     Sin el lado contrario no se puede quitar el vig exacto: se usa una probabilidad
     ancla descontando MARGEN_DRAFTEA_ESTIMADO. No es una probabilidad calibrada.
+    p_mercado: probabilidad de los casinos a ese umbral; si se da reemplaza al ancla.
+    peso_modelo / edge_min: None = como siempre (P.PESO_MODELO, P.EDGE_MIN).
     """
     if not _cuota_valida(precio):
         return None
@@ -233,12 +246,12 @@ def evaluar_umbral(p_modelo, precio):
         return None
 
     implicita = 1.0 / float(precio)
-    ancla = implicita * (1.0 - P.MARGEN_DRAFTEA_ESTIMADO)
-    p_fin = combinar_con_mercado(float(p_modelo), ancla, P.PESO_MODELO)
+    ancla = implicita * (1.0 - P.MARGEN_DRAFTEA_ESTIMADO) if p_mercado is None else float(p_mercado)
+    p_fin = combinar_con_mercado(float(p_modelo), ancla, P.PESO_MODELO if peso_modelo is None else peso_modelo)
     edge = p_fin - implicita
     ev = valor_esperado(p_fin, precio)
 
-    if edge >= P.EDGE_MIN and p_fin >= P.PROB_MIN and ev > 0:
+    if edge >= (P.EDGE_MIN if edge_min is None else edge_min) and p_fin >= P.PROB_MIN and ev > 0:
         return {
             "direccion": "OVER",
             "precio": precio,
@@ -254,7 +267,8 @@ def evaluar_umbral(p_modelo, precio):
 
 
 def evaluar_linea(
-    media, sigma, linea, distribucion, precio_over=None, precio_under=None
+    media, sigma, linea, distribucion, precio_over=None, precio_under=None, peso_modelo=None, edge_min=None,
+    p_over_modelo=None
 ):
     """
     Evalúa ambos lados de una línea y devuelve la mejor jugada (dict) o None.
@@ -269,13 +283,15 @@ def evaluar_linea(
     if suma <= 0:
         return None
     modelo = {"OVER": p_o / suma, "UNDER": p_u / suma}
+    if p_over_modelo is not None:      # P(OVER) ya calculada (mezcla normal/paliza): reemplaza a la normal
+        modelo = {"OVER": p_over_modelo, "UNDER": 1.0 - p_over_modelo}
 
     hay_precio = precio_over is not None or precio_under is not None
     if hay_precio:
         if not _cuota_valida(precio_over) or not _cuota_valida(precio_under):
             return None
         return evaluar_lados(
-            modelo, {"OVER": precio_over, "UNDER": precio_under}
+            modelo, {"OVER": precio_over, "UNDER": precio_under}, peso_modelo=peso_modelo, edge_min=edge_min
         )
 
     candidatos = []

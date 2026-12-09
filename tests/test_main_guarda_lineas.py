@@ -27,6 +27,10 @@ def correr(res, respuestas, lineas_efecto=None):
          mock.patch.object(main_engine, 'a_texto', return_value='TEXTO'), \
          mock.patch.object(main_engine, 'registrar_lineas', reg_lineas, create=True), \
          mock.patch.object(main_engine, 'registrar_picks', reg_picks), \
+         mock.patch.object(main_engine, 'registrar_partido', create=True), \
+         mock.patch.object(main_engine, 'estimar_cierre', return_value=(0, 0)), \
+         mock.patch.multiple(main_engine.P, OPORT_CONTEXTO=False), \
+         mock.patch('calibrar_k.regenerar_si_corresponde', return_value=('vigente', '')), \
          mock.patch('builtins.input', side_effect=respuestas), \
          redirect_stdout(salida):
         main_engine.main()

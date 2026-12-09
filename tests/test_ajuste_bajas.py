@@ -13,6 +13,7 @@ import pandas as pd
 import parametros as P
 import engine
 from utils import normalizar_nombre
+from sin_calibracion import sin_calibracion
 
 
 FECHA = "2025-12-01"
@@ -54,6 +55,7 @@ def _proy(minutos_extra=0.0, extra_puntos=0.0):
                                     minutos_extra=minutos_extra, extra_puntos=extra_puntos)
 
 
+@sin_calibracion()
 class TestAjusteBajas(unittest.TestCase):
     def test_interruptor_apagado_resultado_identico(self):
         """Con el interruptor apagado, el resultado es idéntico al comportamiento actual."""

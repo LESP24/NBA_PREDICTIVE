@@ -40,8 +40,10 @@ def _obtener_mapa_activos():
         activos = players.get_active_players()
         _mapa_activos_cache = {normalizar_nombre(p["full_name"]): p["full_name"] for p in activos}
         return _mapa_activos_cache
-    except Exception:
-        _mapa_activos_cache = {}
+    except (ImportError, KeyError, TypeError, OSError) as e:
+        # No se guarda el fallo en la caché: el siguiente llamado vuelve a intentarlo.
+        logging.getLogger(__name__).warning("Lista de jugadores activos no disponible (%s: %s); "
+                                            "los nombres del reporte quedan sin verificar.", type(e).__name__, e)
         return {}
 
 

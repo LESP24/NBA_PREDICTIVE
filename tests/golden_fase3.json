@@ -1,0 +1,1486 @@
+{
+"bajas_ajuste_off": {
+"res": {
+"avisos": [
+"Marcador, total y spread SIN ajuste por bajas (LAL: 1). No son comparables con líneas de casino, que sí las incorporan.",
+"Los casinos ya suelen incorporar lesiones conocidas: el volumen liberado solo se aplica a las líneas de Draftea."
+],
+"away": "GSW",
+"contexto": [
+"Defensa de LAL débil (z=+1.0)",
+"Defensa de GSW élite (z=-1.0)"
+],
+"descartados": [],
+"draftea_partido_capturado": false,
+"equipos": {
+"GSW": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+},
+"LAL": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+}
+},
+"factores_activos": [],
+"fecha": "2026-01-10",
+"home": "LAL",
+"impacto_equipo": {},
+"impacto_viaje": {},
+"jugadores_analizados": 1,
+"lesiones": [
+{
+"equipo": "LAL",
+"estatus": "OUT",
+"jugador": "Home Big",
+"tiros_liberados": 15.0
+}
+],
+"lineas": [
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 1,
+"direccion_pick": "OVER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 19.5,
+"mercado": "player_points",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_liberados": 30.0,
+"minutos_proy": 30.0,
+"p_calibrada": 0.5065904825761404,
+"p_estres": 0.8062445859517338,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.6318096515228064,
+"proyeccion": 21.53,
+"sigma": 6.03,
+"tipo_juego": "regular",
+"tiros_liberados": 15.0,
+"version": "desconocida"
+}
+],
+"lineas_partido": {},
+"parlays": {},
+"picks": [
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.13314542465360435,
+"companeros_out": 1,
+"direccion": "OVER",
+"edge": 0.07396968036311347,
+"equipo": "LAL",
+"escalera": [],
+"ev": 0.13314542465360435,
+"extra_puntos": 2.03,
+"fecha": "2026-01-10",
+"flags": [
+"+2.0 pts por volumen liberado"
+],
+"fuente": "Draftea",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.04160794520425136,
+"linea": 19.5,
+"mercado": "player_points",
+"mercado_nombre": "Puntos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [
+"Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)",
+"edge de 10.2pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.537952523591867,
+"p_estres": 0.8631426340878854,
+"precio": 1.8,
+"prob_final": 0.629525235918669,
+"prob_justa": 0.5277777777777778,
+"prob_modelo": 0.7312726940595603,
+"proyeccion": 23.57,
+"sigma": 6.6
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.08087821720428012,
+"companeros_out": 1,
+"direccion": "OVER",
+"edge": 0.06590482576140322,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "OVER",
+"mult_min": 1.1292904186980506,
+"p_final": 0.9297873980109884,
+"p_mercado": 0.9076960020712914,
+"p_modelo": 0.9518787939506854,
+"umbral": 11.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.2009234028279654,
+"p_final": 0.8743272031566984,
+"p_mercado": 0.8401379170175043,
+"p_modelo": 0.9085164892958925,
+"umbral": 13.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.3225917810221521,
+"p_final": 0.7938957545831093,
+"p_mercado": 0.7464467630976757,
+"p_modelo": 0.841344746068543,
+"umbral": 15.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.523981394906469,
+"p_final": 0.6889847891249627,
+"p_mercado": 0.6299326442610185,
+"p_modelo": 0.748036933988907,
+"umbral": 17.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.8554356708078348,
+"p_final": 0.5659048257614032,
+"p_mercado": 0.5,
+"p_modelo": 0.6318096515228064,
+"umbral": 19.5
+},
+{
+"lado": "OVER",
+"mult_min": 2.40811290481145,
+"p_final": 0.43602606750791567,
+"p_mercado": 0.37006735573898153,
+"p_modelo": 0.5019847792768498,
+"umbral": 21.5
+}
+],
+"ev": 0.08087821720428012,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.0222192904407363,
+"linea": 19.5,
+"mercado": "player_points",
+"mercado_nombre": "Puntos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [
+"Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)"
+],
+"p_calibrada": 0.5065904825761404,
+"p_estres": 0.8062445859517338,
+"precio": 1.91,
+"prob_final": 0.5659048257614032,
+"prob_justa": 0.5,
+"prob_modelo": 0.6318096515228064,
+"proyeccion": 21.53,
+"sigma": 6.03
+}
+],
+"picks_partido": [],
+"proyeccion": {
+"linea_total": null,
+"margen_local": 0.5,
+"pace_juego": 100.0,
+"pts_local": 115.2,
+"pts_visitante": 114.8,
+"spread_local": null,
+"total": 230.0,
+"valor_spread": null,
+"valor_total": null
+},
+"reporte_lesiones_actualizado": "2026-01-09 20:00",
+"season": "2025-26",
+"tipo_juego": "regular"
+},
+"texto": "🏀 GSW @ LAL — 2026-01-10\n\n🏟️ PROYECCIÓN DEL PARTIDO\nMarcador: LAL 115.2 - 114.8 GSW\nTotal: 230.0 | Favorito: LAL por 0.5\n\n🧭 CONTEXTO\n• Defensa de LAL débil (z=+1.0)\n• Defensa de GSW élite (z=-1.0)\n• Ataque de LAL: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n• Ataque de GSW: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n\n⚕️ LESIONES (reporte: 2026-01-09 20:00)\n• Home Big (LAL) OUT: libera ~15.0 tiros\n\n🎯 JUGADAS DRAFTEA (1 encontradas)\n• Home Scorer | Puntos OVER 19.5 | proy 23.57 (30.0 min) | prob 63% | cuota 1.80 | edge +7.4pp | EV +13.3%\n    ↳ +2.0 pts por volumen liberado\n    ↳ Estrés: 36 min → 86% | calibrada 54% | cuota mínima 1.86x\n    ↳ ⚠️ Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%); edge de 10.2pp: tramo donde el registro rindio peor\n\n🎰 JUGADAS CASINO (referencia) (1 encontradas)\n• Home Scorer | Puntos OVER 19.5 | proy 21.53 (30.0 min) | prob 57% | cuota 1.91 | edge +6.6pp | EV +8.1%\n    ↳ En Draftea debería pagar al menos: 11.5+ (93%) → 1.13x | 13.5+ (87%) → 1.20x | 15.5+ (79%) → 1.32x | 17.5+ (69%) → 1.52x | 19.5+ (57%) → 1.86x | 21.5+ (44%) → 2.41x\n    ↳ Estrés: 36 min → 81% | calibrada 51% | cuota mínima 1.97x\n    ↳ ⚠️ Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)\n\n⚠️ AVISOS\n• Marcador, total y spread SIN ajuste por bajas (LAL: 1). No son comparables con líneas de casino, que sí las incorporan.\n• Los casinos ya suelen incorporar lesiones conocidas: el volumen liberado solo se aplica a las líneas de Draftea.\n\n(1 jugadores analizados)"
+},
+"bajas_ajuste_on": {
+"res": {
+"avisos": [
+"Marcador, total y spread SIN ajuste por bajas (LAL: 1). No son comparables con líneas de casino, que sí las incorporan.",
+"Los casinos ya suelen incorporar lesiones conocidas: el volumen liberado solo se aplica a las líneas de Draftea."
+],
+"away": "GSW",
+"contexto": [
+"Defensa de LAL débil (z=+1.0)",
+"Defensa de GSW élite (z=-1.0)"
+],
+"descartados": [],
+"draftea_partido_capturado": false,
+"equipos": {
+"GSW": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+},
+"LAL": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+}
+},
+"factores_activos": [],
+"fecha": "2026-01-10",
+"home": "LAL",
+"impacto_equipo": {},
+"impacto_viaje": {},
+"jugadores_analizados": 1,
+"lesiones": [
+{
+"equipo": "LAL",
+"estatus": "OUT",
+"jugador": "Home Big",
+"tiros_liberados": 15.0
+}
+],
+"lineas": [
+{
+"ajuste_bajas": 1,
+"away": "GSW",
+"companeros_out": 1,
+"direccion_pick": "OVER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": "+24 min por bajas",
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 19.5,
+"mercado": "player_points",
+"min_estres": 43.0,
+"minutos_extra": 7.0,
+"minutos_liberados": 30.0,
+"minutos_proy": 37.0,
+"p_calibrada": 0.51643352761936,
+"p_estres": 0.8991608359713733,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.8286705523872002,
+"proyeccion": 26.56,
+"sigma": 7.44,
+"tipo_juego": "regular",
+"tiros_liberados": 15.0,
+"version": "desconocida"
+}
+],
+"lineas_partido": {},
+"parlays": {},
+"picks": [
+{
+"ajuste_bajas": true,
+"away": "GSW",
+"calidad": 0.22080349714848024,
+"companeros_out": 1,
+"direccion": "OVER",
+"edge": 0.12266860952693337,
+"equipo": "LAL",
+"escalera": [],
+"ev": 0.22080349714848024,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [
+"+24 min por bajas"
+],
+"fuente": "Draftea",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.06900109285890003,
+"linea": 19.5,
+"mercado": "player_points",
+"mercado_nombre": "Puntos",
+"min_estres": 43.0,
+"minutos_extra": 7.0,
+"minutos_proy": 37.0,
+"motivos_filtro": [
+"Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)",
+"edge de 15.0pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.5428224165082489,
+"p_estres": 0.8991608359713733,
+"precio": 1.8,
+"prob_final": 0.678224165082489,
+"prob_justa": 0.5277777777777778,
+"prob_modelo": 0.8286705523872002,
+"proyeccion": 26.56,
+"sigma": 7.44
+},
+{
+"ajuste_bajas": true,
+"away": "GSW",
+"calidad": 0.2688803775297761,
+"companeros_out": 1,
+"direccion": "OVER",
+"edge": 0.1643352761936001,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "OVER",
+"mult_min": 1.1429207838043545,
+"p_final": 0.9186988414935846,
+"p_mercado": 0.8588728035599134,
+"p_modelo": 0.9785248794272559,
+"umbral": 11.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.1997180501089568,
+"p_final": 0.8752056367782751,
+"p_mercado": 0.7900087513798304,
+"p_modelo": 0.9604025221767198,
+"umbral": 13.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.2836031867683275,
+"p_final": 0.8180098108384569,
+"p_mercado": 0.7045852648313417,
+"p_modelo": 0.9314343568455722,
+"umbral": 15.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.4053367236127159,
+"p_final": 0.747151897732205,
+"p_mercado": 0.6059648233054877,
+"p_modelo": 0.8883389721589223,
+"umbral": 17.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.5805272392219163,
+"p_final": 0.6643352761936001,
+"p_mercado": 0.5,
+"p_modelo": 0.8286705523872002,
+"umbral": 19.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.8327534181965364,
+"p_final": 0.572908493622246,
+"p_mercado": 0.39403517669451227,
+"p_modelo": 0.7517818105499798,
+"umbral": 21.5
+}
+],
+"ev": 0.2688803775297761,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [
+"+24 min por bajas"
+],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.07386823558510333,
+"linea": 19.5,
+"mercado": "player_points",
+"mercado_nombre": "Puntos",
+"min_estres": 43.0,
+"minutos_extra": 7.0,
+"minutos_proy": 37.0,
+"motivos_filtro": [
+"Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)",
+"edge de 16.4pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.51643352761936,
+"p_estres": 0.8991608359713733,
+"precio": 1.91,
+"prob_final": 0.6643352761936001,
+"prob_justa": 0.5,
+"prob_modelo": 0.8286705523872002,
+"proyeccion": 26.56,
+"sigma": 7.44
+}
+],
+"picks_partido": [],
+"proyeccion": {
+"linea_total": null,
+"margen_local": 0.5,
+"pace_juego": 100.0,
+"pts_local": 115.2,
+"pts_visitante": 114.8,
+"spread_local": null,
+"total": 230.0,
+"valor_spread": null,
+"valor_total": null
+},
+"reporte_lesiones_actualizado": "2026-01-09 20:00",
+"season": "2025-26",
+"tipo_juego": "regular"
+},
+"texto": "🏀 GSW @ LAL — 2026-01-10\n\n🏟️ PROYECCIÓN DEL PARTIDO\nMarcador: LAL 115.2 - 114.8 GSW\nTotal: 230.0 | Favorito: LAL por 0.5\n\n🧭 CONTEXTO\n• Defensa de LAL débil (z=+1.0)\n• Defensa de GSW élite (z=-1.0)\n• Ataque de LAL: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n• Ataque de GSW: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n\n⚕️ LESIONES (reporte: 2026-01-09 20:00)\n• Home Big (LAL) OUT: libera ~15.0 tiros\n\n🎯 JUGADAS DRAFTEA (1 encontradas)\n• Home Scorer | Puntos OVER 19.5 | proy 26.56 (37.0 min) | prob 68% | cuota 1.80 | edge +12.3pp | EV +22.1%\n    ↳ +24 min por bajas\n    ↳ Estrés: 43 min → 90% | calibrada 54% | cuota mínima 1.84x\n    ↳ ⚠️ Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%); edge de 15.0pp: tramo donde el registro rindio peor\n\n🎰 JUGADAS CASINO (referencia) (1 encontradas)\n• Home Scorer | Puntos OVER 19.5 | proy 26.56 (37.0 min) | prob 66% | cuota 1.91 | edge +16.4pp | EV +26.9%\n    ↳ +24 min por bajas\n    ↳ En Draftea debería pagar al menos: 11.5+ (92%) → 1.14x | 13.5+ (88%) → 1.20x | 15.5+ (82%) → 1.28x | 17.5+ (75%) → 1.41x | 19.5+ (66%) → 1.58x | 21.5+ (57%) → 1.83x\n    ↳ Estrés: 43 min → 90% | calibrada 52% | cuota mínima 1.94x\n    ↳ ⚠️ Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%); edge de 16.4pp: tramo donde el registro rindio peor\n\n⚠️ AVISOS\n• Marcador, total y spread SIN ajuste por bajas (LAL: 1). No son comparables con líneas de casino, que sí las incorporan.\n• Los casinos ya suelen incorporar lesiones conocidas: el volumen liberado solo se aplica a las líneas de Draftea.\n\n(1 jugadores analizados)"
+},
+"base_con_filtro": {
+"res": {
+"avisos": [],
+"away": "GSW",
+"contexto": [
+"Defensa de LAL débil (z=+1.0)",
+"Defensa de GSW élite (z=-1.0)"
+],
+"descartados": [
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.4249999999999998,
+"companeros_out": 0,
+"direccion": "OVER",
+"edge": 0.22368421052631582,
+"equipo": "LAL",
+"escalera": [],
+"ev": 0.4249999999999998,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Draftea",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Star",
+"jugador_id": 101,
+"jugador_norm": "home star",
+"kelly": 0.11805555555555555,
+"linea": -0.5,
+"mercado": "player_blocks",
+"mercado_nombre": "Bloqueos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_descarte": [
+"edge de 25.0pp: tramo donde el registro rindio peor"
+],
+"motivos_filtro": [
+"edge de 25.0pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.5249999999999999,
+"p_estres": 1.0,
+"precio": 1.9,
+"prob_final": 0.75,
+"prob_justa": 0.49999999999999994,
+"prob_modelo": 1.0,
+"proyeccion": 0.5,
+"sigma": 0.73
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.3051952403043019,
+"companeros_out": 0,
+"direccion": "UNDER",
+"edge": 0.1833482933530377,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "UNDER",
+"mult_min": 1.050609023734832,
+"p_final": 0.9994203136265982,
+"p_mercado": 0.9992479626457481,
+"p_modelo": 0.9995926646074484,
+"umbral": 4.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.0544539110373774,
+"p_final": 0.995776097000773,
+"p_mercado": 0.9944388980919339,
+"p_modelo": 0.9971132959096121,
+"umbral": 3.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.0776725949736439,
+"p_final": 0.974321890430627,
+"p_mercado": 0.9666868437595231,
+"p_modelo": 0.981956937101731,
+"umbral": 2.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.1987647512378334,
+"p_final": 0.8759016303372115,
+"p_mercado": 0.8465735902799727,
+"p_modelo": 0.9052296703944502,
+"umbral": 1.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.8814394332330142,
+"p_final": 0.558083338455232,
+"p_mercado": 0.5000000000000001,
+"p_modelo": 0.6161666769104637,
+"umbral": 0.5
+}
+],
+"ev": 0.3051952403043019,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.08384484623744562,
+"linea": 1.0,
+"mercado": "player_blocks",
+"mercado_nombre": "Bloqueos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_descarte": [
+"edge de 18.3pp: tramo donde el registro rindio peor"
+],
+"motivos_filtro": [
+"edge de 18.3pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.5183348293353038,
+"p_estres": 0.814176558981929,
+"precio": 1.91,
+"prob_final": 0.6833482933530377,
+"prob_justa": 0.5,
+"prob_modelo": 0.8666965867060753,
+"proyeccion": 0.5,
+"sigma": 0.73
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.08087821720428012,
+"companeros_out": 0,
+"direccion": "OVER",
+"edge": 0.06590482576140322,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "OVER",
+"mult_min": 1.1292904186980506,
+"p_final": 0.9297873980109884,
+"p_mercado": 0.9076960020712914,
+"p_modelo": 0.9518787939506854,
+"umbral": 11.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.2009234028279654,
+"p_final": 0.8743272031566984,
+"p_mercado": 0.8401379170175043,
+"p_modelo": 0.9085164892958925,
+"umbral": 13.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.3225917810221521,
+"p_final": 0.7938957545831093,
+"p_mercado": 0.7464467630976757,
+"p_modelo": 0.841344746068543,
+"umbral": 15.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.523981394906469,
+"p_final": 0.6889847891249627,
+"p_mercado": 0.6299326442610185,
+"p_modelo": 0.748036933988907,
+"umbral": 17.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.8554356708078348,
+"p_final": 0.5659048257614032,
+"p_mercado": 0.5,
+"p_modelo": 0.6318096515228064,
+"umbral": 19.5
+},
+{
+"lado": "OVER",
+"mult_min": 2.40811290481145,
+"p_final": 0.43602606750791567,
+"p_mercado": 0.37006735573898153,
+"p_modelo": 0.5019847792768498,
+"umbral": 21.5
+}
+],
+"ev": 0.08087821720428012,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.0222192904407363,
+"linea": 19.5,
+"mercado": "player_points",
+"mercado_nombre": "Puntos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_descarte": [
+"Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)"
+],
+"motivos_filtro": [
+"Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)"
+],
+"p_calibrada": 0.5065904825761404,
+"p_estres": 0.8062445859517338,
+"precio": 1.91,
+"prob_final": 0.5659048257614032,
+"prob_justa": 0.5,
+"prob_modelo": 0.6318096515228064,
+"proyeccion": 21.53,
+"sigma": 6.03
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.18025202749340474,
+"companeros_out": 0,
+"direccion": "UNDER",
+"edge": 0.1179329986876465,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "UNDER",
+"mult_min": 1.0545183286294622,
+"p_final": 0.9957152678082566,
+"p_mercado": 0.9924588432800086,
+"p_modelo": 0.9989716923365047,
+"umbral": 5.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.067831841016575,
+"p_final": 0.983300890335318,
+"p_mercado": 0.9717416609795623,
+"p_modelo": 0.9948601196910736,
+"umbral": 4.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.112674088499462,
+"p_final": 0.9436725550210454,
+"p_mercado": 0.9100226528612212,
+"p_modelo": 0.9773224571808695,
+"umbral": 3.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.251994134195374,
+"p_final": 0.8386620762203565,
+"p_mercado": 0.7629279019295838,
+"p_modelo": 0.9143962505111293,
+"umbral": 2.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.699213348744878,
+"p_final": 0.6179329986876465,
+"p_mercado": 0.5,
+"p_modelo": 0.7358659973752929,
+"umbral": 1.5
+},
+{
+"lado": "UNDER",
+"mult_min": 3.7136079684992818,
+"p_final": 0.2827438999772286,
+"p_mercado": 0.18668230885083706,
+"p_modelo": 0.3788054911036201,
+"umbral": 0.5
+}
+],
+"ev": 0.18025202749340474,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.049519787772913396,
+"linea": 1.5,
+"mercado": "player_steals",
+"mercado_nombre": "Robos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_descarte": [
+"edge de 11.8pp: tramo donde el registro rindio peor"
+],
+"motivos_filtro": [
+"edge de 11.8pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.5707597992125879,
+"p_estres": 0.6648235934973594,
+"precio": 1.91,
+"prob_final": 0.6179329986876465,
+"prob_justa": 0.5,
+"prob_modelo": 0.7358659973752929,
+"proyeccion": 1.0,
+"sigma": 1.03
+}
+],
+"draftea_partido_capturado": false,
+"equipos": {
+"GSW": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+},
+"LAL": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+}
+},
+"factores_activos": [],
+"fecha": "2026-01-10",
+"home": "LAL",
+"impacto_equipo": {},
+"impacto_viaje": {},
+"jugadores_analizados": 4,
+"lesiones": [],
+"lineas": [
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": "OVER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 19.5,
+"mercado": "player_points",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": 0.5065904825761404,
+"p_estres": 0.8062445859517338,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.6318096515228064,
+"proyeccion": 21.53,
+"sigma": 6.03,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+},
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": "UNDER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 1.5,
+"mercado": "player_steals",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": 0.5707597992125879,
+"p_estres": 0.6648235934973594,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.2641340026247071,
+"proyeccion": 1.0,
+"sigma": 1.03,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+},
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": "UNDER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 1.0,
+"mercado": "player_blocks",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": 0.5183348293353038,
+"p_estres": 0.814176558981929,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.13330341329392467,
+"proyeccion": 0.5,
+"sigma": 0.73,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+},
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": null,
+"equipo": "LAL",
+"es_pick": 0,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Big",
+"jugador_id": 103,
+"linea": 12.5,
+"mercado": "player_rebounds",
+"min_estres": null,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": null,
+"p_estres": null,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.4307049724109334,
+"proyeccion": 12.06,
+"sigma": 3.56,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+}
+],
+"lineas_partido": {},
+"parlays": {},
+"picks": [
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.06513478345156098,
+"companeros_out": 0,
+"direccion": "OVER",
+"edge": 0.03428146497450579,
+"equipo": "LAL",
+"escalera": [],
+"ev": 0.06513478345156098,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Draftea",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Star",
+"jugador_id": 101,
+"jugador_norm": "home star",
+"kelly": 0.018092995403211357,
+"linea": 0.5,
+"mercado": "player_steals",
+"mercado_nombre": "Robos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [],
+"p_calibrada": 0.536358352668914,
+"p_estres": 0.688039563739506,
+"precio": 1.9,
+"prob_final": 0.56059725444819,
+"prob_justa": 0.49999999999999994,
+"prob_modelo": 0.62119450889638,
+"proyeccion": 1.0,
+"sigma": 1.03
+}
+],
+"picks_partido": [],
+"proyeccion": {
+"linea_total": null,
+"margen_local": 0.5,
+"pace_juego": 100.0,
+"pts_local": 115.2,
+"pts_visitante": 114.8,
+"spread_local": null,
+"total": 230.0,
+"valor_spread": null,
+"valor_total": null
+},
+"reporte_lesiones_actualizado": "2026-01-09 20:00",
+"season": "2025-26",
+"tipo_juego": "regular"
+},
+"texto": "🏀 GSW @ LAL — 2026-01-10\n\n🏟️ PROYECCIÓN DEL PARTIDO\nMarcador: LAL 115.2 - 114.8 GSW\nTotal: 230.0 | Favorito: LAL por 0.5\n\n🧭 CONTEXTO\n• Defensa de LAL débil (z=+1.0)\n• Defensa de GSW élite (z=-1.0)\n• Ataque de LAL: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n• Ataque de GSW: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n\n🎯 JUGADAS DRAFTEA (1 encontradas)\n• Home Star | Robos OVER 0.5 | proy 1.0 (30.0 min) | prob 56% | cuota 1.90 | edge +3.4pp | EV +6.5%\n    ↳ Estrés: 36 min → 69% | calibrada 54% | cuota mínima 1.86x\n\n🚫 DESCARTADAS POR LA PRUEBA DE ESTRÉS (4)\n• Home Star | Bloqueos OVER -0.5 | estrés 100% | calibrada 52%\n    ↳ ⚠️ edge de 25.0pp: tramo donde el registro rindio peor\n• Home Scorer | Bloqueos UNDER 1.0 | estrés 81% | calibrada 52%\n    ↳ ⚠️ edge de 18.3pp: tramo donde el registro rindio peor\n• Home Scorer | Puntos OVER 19.5 | estrés 81% | calibrada 51%\n    ↳ ⚠️ Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)\n• Home Scorer | Robos UNDER 1.5 | estrés 66% | calibrada 57%\n    ↳ ⚠️ edge de 11.8pp: tramo donde el registro rindio peor\n\n(4 jugadores analizados)"
+},
+"base_sin_filtro": {
+"res": {
+"avisos": [],
+"away": "GSW",
+"contexto": [
+"Defensa de LAL débil (z=+1.0)",
+"Defensa de GSW élite (z=-1.0)"
+],
+"descartados": [],
+"draftea_partido_capturado": false,
+"equipos": {
+"GSW": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+},
+"LAL": {
+"dvp": "PERIMETRO DEBIL",
+"dvp_stats": {
+"2p_pct": 55.0,
+"3p_pct": 38.0
+}
+}
+},
+"factores_activos": [],
+"fecha": "2026-01-10",
+"home": "LAL",
+"impacto_equipo": {},
+"impacto_viaje": {},
+"jugadores_analizados": 4,
+"lesiones": [],
+"lineas": [
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": "OVER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 19.5,
+"mercado": "player_points",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": 0.5065904825761404,
+"p_estres": 0.8062445859517338,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.6318096515228064,
+"proyeccion": 21.53,
+"sigma": 6.03,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+},
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": "UNDER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 1.5,
+"mercado": "player_steals",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": 0.5707597992125879,
+"p_estres": 0.6648235934973594,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.2641340026247071,
+"proyeccion": 1.0,
+"sigma": 1.03,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+},
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": "UNDER",
+"equipo": "LAL",
+"es_pick": 1,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"linea": 1.0,
+"mercado": "player_blocks",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": 0.5183348293353038,
+"p_estres": 0.814176558981929,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.13330341329392467,
+"proyeccion": 0.5,
+"sigma": 0.73,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+},
+{
+"ajuste_bajas": 0,
+"away": "GSW",
+"companeros_out": 0,
+"direccion_pick": null,
+"equipo": "LAL",
+"es_pick": 0,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": null,
+"home": "LAL",
+"jugador": "Home Big",
+"jugador_id": 103,
+"linea": 12.5,
+"mercado": "player_rebounds",
+"min_estres": null,
+"minutos_extra": 0.0,
+"minutos_liberados": 0.0,
+"minutos_proy": 30.0,
+"p_calibrada": null,
+"p_estres": null,
+"precio_over": 1.91,
+"precio_under": 1.91,
+"prob_justa_over": 0.5,
+"prob_modelo_over": 0.4307049724109334,
+"proyeccion": 12.06,
+"sigma": 3.56,
+"tipo_juego": "regular",
+"tiros_liberados": 0.0,
+"version": "desconocida"
+}
+],
+"lineas_partido": {},
+"parlays": {},
+"picks": [
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.4249999999999998,
+"companeros_out": 0,
+"direccion": "OVER",
+"edge": 0.22368421052631582,
+"equipo": "LAL",
+"escalera": [],
+"ev": 0.4249999999999998,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Draftea",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Star",
+"jugador_id": 101,
+"jugador_norm": "home star",
+"kelly": 0.11805555555555555,
+"linea": -0.5,
+"mercado": "player_blocks",
+"mercado_nombre": "Bloqueos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [
+"edge de 25.0pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.5249999999999999,
+"p_estres": 1.0,
+"precio": 1.9,
+"prob_final": 0.75,
+"prob_justa": 0.49999999999999994,
+"prob_modelo": 1.0,
+"proyeccion": 0.5,
+"sigma": 0.73
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.06513478345156098,
+"companeros_out": 0,
+"direccion": "OVER",
+"edge": 0.03428146497450579,
+"equipo": "LAL",
+"escalera": [],
+"ev": 0.06513478345156098,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Draftea",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Star",
+"jugador_id": 101,
+"jugador_norm": "home star",
+"kelly": 0.018092995403211357,
+"linea": 0.5,
+"mercado": "player_steals",
+"mercado_nombre": "Robos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [],
+"p_calibrada": 0.536358352668914,
+"p_estres": 0.688039563739506,
+"precio": 1.9,
+"prob_final": 0.56059725444819,
+"prob_justa": 0.49999999999999994,
+"prob_modelo": 0.62119450889638,
+"proyeccion": 1.0,
+"sigma": 1.03
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.3051952403043019,
+"companeros_out": 0,
+"direccion": "UNDER",
+"edge": 0.1833482933530377,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "UNDER",
+"mult_min": 1.050609023734832,
+"p_final": 0.9994203136265982,
+"p_mercado": 0.9992479626457481,
+"p_modelo": 0.9995926646074484,
+"umbral": 4.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.0544539110373774,
+"p_final": 0.995776097000773,
+"p_mercado": 0.9944388980919339,
+"p_modelo": 0.9971132959096121,
+"umbral": 3.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.0776725949736439,
+"p_final": 0.974321890430627,
+"p_mercado": 0.9666868437595231,
+"p_modelo": 0.981956937101731,
+"umbral": 2.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.1987647512378334,
+"p_final": 0.8759016303372115,
+"p_mercado": 0.8465735902799727,
+"p_modelo": 0.9052296703944502,
+"umbral": 1.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.8814394332330142,
+"p_final": 0.558083338455232,
+"p_mercado": 0.5000000000000001,
+"p_modelo": 0.6161666769104637,
+"umbral": 0.5
+}
+],
+"ev": 0.3051952403043019,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.08384484623744562,
+"linea": 1.0,
+"mercado": "player_blocks",
+"mercado_nombre": "Bloqueos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [
+"edge de 18.3pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.5183348293353038,
+"p_estres": 0.814176558981929,
+"precio": 1.91,
+"prob_final": 0.6833482933530377,
+"prob_justa": 0.5,
+"prob_modelo": 0.8666965867060753,
+"proyeccion": 0.5,
+"sigma": 0.73
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.18025202749340474,
+"companeros_out": 0,
+"direccion": "UNDER",
+"edge": 0.1179329986876465,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "UNDER",
+"mult_min": 1.0545183286294622,
+"p_final": 0.9957152678082566,
+"p_mercado": 0.9924588432800086,
+"p_modelo": 0.9989716923365047,
+"umbral": 5.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.067831841016575,
+"p_final": 0.983300890335318,
+"p_mercado": 0.9717416609795623,
+"p_modelo": 0.9948601196910736,
+"umbral": 4.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.112674088499462,
+"p_final": 0.9436725550210454,
+"p_mercado": 0.9100226528612212,
+"p_modelo": 0.9773224571808695,
+"umbral": 3.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.251994134195374,
+"p_final": 0.8386620762203565,
+"p_mercado": 0.7629279019295838,
+"p_modelo": 0.9143962505111293,
+"umbral": 2.5
+},
+{
+"lado": "UNDER",
+"mult_min": 1.699213348744878,
+"p_final": 0.6179329986876465,
+"p_mercado": 0.5,
+"p_modelo": 0.7358659973752929,
+"umbral": 1.5
+},
+{
+"lado": "UNDER",
+"mult_min": 3.7136079684992818,
+"p_final": 0.2827438999772286,
+"p_mercado": 0.18668230885083706,
+"p_modelo": 0.3788054911036201,
+"umbral": 0.5
+}
+],
+"ev": 0.18025202749340474,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.049519787772913396,
+"linea": 1.5,
+"mercado": "player_steals",
+"mercado_nombre": "Robos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [
+"edge de 11.8pp: tramo donde el registro rindio peor"
+],
+"p_calibrada": 0.5707597992125879,
+"p_estres": 0.6648235934973594,
+"precio": 1.91,
+"prob_final": 0.6179329986876465,
+"prob_justa": 0.5,
+"prob_modelo": 0.7358659973752929,
+"proyeccion": 1.0,
+"sigma": 1.03
+},
+{
+"ajuste_bajas": false,
+"away": "GSW",
+"calidad": 0.08087821720428012,
+"companeros_out": 0,
+"direccion": "OVER",
+"edge": 0.06590482576140322,
+"equipo": "LAL",
+"escalera": [
+{
+"lado": "OVER",
+"mult_min": 1.1292904186980506,
+"p_final": 0.9297873980109884,
+"p_mercado": 0.9076960020712914,
+"p_modelo": 0.9518787939506854,
+"umbral": 11.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.2009234028279654,
+"p_final": 0.8743272031566984,
+"p_mercado": 0.8401379170175043,
+"p_modelo": 0.9085164892958925,
+"umbral": 13.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.3225917810221521,
+"p_final": 0.7938957545831093,
+"p_mercado": 0.7464467630976757,
+"p_modelo": 0.841344746068543,
+"umbral": 15.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.523981394906469,
+"p_final": 0.6889847891249627,
+"p_mercado": 0.6299326442610185,
+"p_modelo": 0.748036933988907,
+"umbral": 17.5
+},
+{
+"lado": "OVER",
+"mult_min": 1.8554356708078348,
+"p_final": 0.5659048257614032,
+"p_mercado": 0.5,
+"p_modelo": 0.6318096515228064,
+"umbral": 19.5
+},
+{
+"lado": "OVER",
+"mult_min": 2.40811290481145,
+"p_final": 0.43602606750791567,
+"p_mercado": 0.37006735573898153,
+"p_modelo": 0.5019847792768498,
+"umbral": 21.5
+}
+],
+"ev": 0.08087821720428012,
+"extra_puntos": 0.0,
+"fecha": "2026-01-10",
+"flags": [],
+"fuente": "Oficial",
+"home": "LAL",
+"is_hot_streak": false,
+"jugador": "Home Scorer",
+"jugador_id": 102,
+"jugador_norm": "home scorer",
+"kelly": 0.0222192904407363,
+"linea": 19.5,
+"mercado": "player_points",
+"mercado_nombre": "Puntos",
+"min_estres": 36.0,
+"minutos_extra": 0.0,
+"minutos_proy": 30.0,
+"motivos_filtro": [
+"Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)"
+],
+"p_calibrada": 0.5065904825761404,
+"p_estres": 0.8062445859517338,
+"precio": 1.91,
+"prob_final": 0.5659048257614032,
+"prob_justa": 0.5,
+"prob_modelo": 0.6318096515228064,
+"proyeccion": 21.53,
+"sigma": 6.03
+}
+],
+"picks_partido": [],
+"proyeccion": {
+"linea_total": null,
+"margen_local": 0.5,
+"pace_juego": 100.0,
+"pts_local": 115.2,
+"pts_visitante": 114.8,
+"spread_local": null,
+"total": 230.0,
+"valor_spread": null,
+"valor_total": null
+},
+"reporte_lesiones_actualizado": "2026-01-09 20:00",
+"season": "2025-26",
+"tipo_juego": "regular"
+},
+"texto": "🏀 GSW @ LAL — 2026-01-10\n\n🏟️ PROYECCIÓN DEL PARTIDO\nMarcador: LAL 115.2 - 114.8 GSW\nTotal: 230.0 | Favorito: LAL por 0.5\n\n🧭 CONTEXTO\n• Defensa de LAL débil (z=+1.0)\n• Defensa de GSW élite (z=-1.0)\n• Ataque de LAL: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n• Ataque de GSW: PERIMETRO DEBIL (rival permite 55.0% en 2P, 38.0% en 3P)\n\n🎯 JUGADAS DRAFTEA (2 encontradas)\n• Home Star | Bloqueos OVER -0.5 | proy 0.5 (30.0 min) | prob 75% | cuota 1.90 | edge +22.4pp | EV +42.5%\n    ↳ Estrés: 36 min → 100% | calibrada 52% | cuota mínima 1.90x\n    ↳ ⚠️ edge de 25.0pp: tramo donde el registro rindio peor\n• Home Star | Robos OVER 0.5 | proy 1.0 (30.0 min) | prob 56% | cuota 1.90 | edge +3.4pp | EV +6.5%\n    ↳ Estrés: 36 min → 69% | calibrada 54% | cuota mínima 1.86x\n\n🎰 JUGADAS CASINO (referencia) (3 encontradas)\n• Home Scorer | Bloqueos UNDER 1.0 | proy 0.5 (30.0 min) | prob 68% | cuota 1.91 | edge +18.3pp | EV +30.5%\n    ↳ En Draftea debería pagar al menos: menos de 4.5 (100%) → 1.05x | menos de 3.5 (100%) → 1.05x | menos de 2.5 (97%) → 1.08x | menos de 1.5 (88%) → 1.20x | menos de 0.5 (56%) → 1.88x\n    ↳ Estrés: 36 min → 81% | calibrada 52% | cuota mínima 1.93x\n    ↳ ⚠️ edge de 18.3pp: tramo donde el registro rindio peor\n• Home Scorer | Robos UNDER 1.5 | proy 1.0 (30.0 min) | prob 62% | cuota 1.91 | edge +11.8pp | EV +18.0%\n    ↳ En Draftea debería pagar al menos: menos de 5.5 (100%) → 1.05x | menos de 4.5 (98%) → 1.07x | menos de 3.5 (94%) → 1.11x | menos de 2.5 (84%) → 1.25x | menos de 1.5 (62%) → 1.70x | menos de 0.5 (28%) → 3.71x\n    ↳ Estrés: 36 min → 66% | calibrada 57% | cuota mínima 1.75x\n    ↳ ⚠️ edge de 11.8pp: tramo donde el registro rindio peor\n• Home Scorer | Puntos OVER 19.5 | proy 21.53 (30.0 min) | prob 57% | cuota 1.91 | edge +6.6pp | EV +8.1%\n    ↳ En Draftea debería pagar al menos: 11.5+ (93%) → 1.13x | 13.5+ (87%) → 1.20x | 15.5+ (79%) → 1.32x | 17.5+ (69%) → 1.52x | 19.5+ (57%) → 1.86x | 21.5+ (44%) → 2.41x\n    ↳ Estrés: 36 min → 81% | calibrada 51% | cuota mínima 1.97x\n    ↳ ⚠️ Puntos OVER: 39.1% de acierto en 138 picks (ROI -27%)\n\n(4 jugadores analizados)"
+}
+}

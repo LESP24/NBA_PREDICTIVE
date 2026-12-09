@@ -1,0 +1,42 @@
+{
+  "generado": "2026-12-02T22:27:58",
+  "n_lineas": 2573,
+  "n_picks_resueltos": 801,
+  "min_lineas": 300,
+  "global": {
+    "k": 0.0,
+    "n": 2573
+  },
+  "mercados": {
+    "player_assists": {
+      "k": 0.0,
+      "n": 534,
+      "usa": "mercado"
+    },
+    "player_blocks": {
+      "k": 0.0,
+      "n": 72,
+      "usa": "global"
+    },
+    "player_points": {
+      "k": 0.0,
+      "n": 644,
+      "usa": "mercado"
+    },
+    "player_rebounds": {
+      "k": 0.1,
+      "n": 622,
+      "usa": "mercado"
+    },
+    "player_steals": {
+      "k": 0.0,
+      "n": 165,
+      "usa": "global"
+    },
+    "player_threes": {
+      "k": 0.0,
+      "n": 536,
+      "usa": "mercado"
+    }
+  }
+}

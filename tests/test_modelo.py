@@ -59,6 +59,7 @@ import injury_report                        # noqa: E402
 import lineas_draftea                       # noqa: E402
 import engine                               # noqa: E402
 from utils import normalizar_nombre         # noqa: E402
+from sin_calibracion import sin_calibracion  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -203,6 +204,7 @@ class TestEdgeModel(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
+@sin_calibracion()
 class TestProyeccion(unittest.TestCase):
     FECHA = "2026-01-10"
 
@@ -417,6 +419,7 @@ def lineas_casino_falsas():
     }, {"total": 224.5, "spread_local": -3.5})
 
 
+@sin_calibracion()
 class TestMotorCompleto(unittest.TestCase):
     def aplicar_parches(self, reporte=None, draftea=None):
         dfs = {pid: hacer_df(fecha_juego=FECHA_PARTIDO, **kw) for _, (pid, _, kw) in JUGADORES.items()}
@@ -1027,7 +1030,7 @@ class TestPickLog(unittest.TestCase):
         self.assertEqual(res[("game_ml", "VISITANTE")], ("LOSS", -2.0))
 
         texto = pick_log.resumen_texto()
-        for nombre in ("Total", "Spread", "Ganador"):
+        for nombre in ("Total", "Spread", "Moneyline"):
             self.assertIn(nombre, texto)
 
     def test_resumen_vacio(self):

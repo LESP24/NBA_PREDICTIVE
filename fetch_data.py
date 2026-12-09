@@ -266,14 +266,14 @@ def _descargar_calendario(team_id, season, season_type, ttl_horas):
     return df
 
 
-def get_juegos_recientes_equipo(team_id, fecha_referencia, season, incluir_playoffs=False):
+def get_juegos_recientes_equipo(team_id, fecha_referencia, season, incluir_playoffs=False, max_juegos=8):
     """Últimos partidos del equipo anteriores a la fecha (temporada regular y, si se pide, playoffs)."""
     tipos = [TIPO_REGULAR] + ([TIPO_PLAYOFFS] if incluir_playoffs else [])
     tablas = [_descargar_calendario(team_id, season, t, P.TTL_CALENDARIO_HORAS) for t in tipos]
     tablas = [t for t in tablas if t is not None and not t.empty]
     if not tablas:
         return []
-    return _parsear_juegos(pd.concat(tablas, ignore_index=True), fecha_referencia)
+    return _parsear_juegos(pd.concat(tablas, ignore_index=True), fecha_referencia, max_juegos=max_juegos)
 
 
 # ---------------------------------------------------------------------------

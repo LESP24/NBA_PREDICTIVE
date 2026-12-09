@@ -21,3 +21,10 @@ picks.db
 lesiones_del_dia.json
 draftea_lines.json
 draftea_partidos.json
+
+*.db
+*.db.bak*
+*.bak
+temp_*
+test_output*.txt
+test_results*.txt

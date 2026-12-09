@@ -41,6 +41,21 @@ def _sumar(por_posicion):
     return total
 
 
+def resumen_posiciones(datos, cols=("PTS", "REB", "AST")):
+    """{pos: % que el rival permite de más (+) o de menos (-) que la liga a esa posición} con la producción
+    por minuto de cols. Solo informativo (no descuenta lo que explica su defensa general). Las posiciones
+    sin muestra suficiente (DPOS_MIN_MINUTOS) no aparecen."""
+    resumen = {}
+    for pos in POSICIONES:
+        riv, lig = datos["rival"].get(pos), datos["liga"].get(pos)
+        if not riv or not lig or riv.get("MIN", 0.0) < P.DPOS_MIN_MINUTOS:
+            continue
+        t_riv, t_lig = _tasa(riv, cols), _tasa(lig, cols)
+        if t_riv and t_lig and t_lig > 0:
+            resumen[pos] = round((t_riv / t_lig - 1.0) * 100.0, 1)
+    return resumen
+
+
 def factor_posicion(datos, posicion, cols, mercado):
     """
     datos: {"rival": {pos: {col: total}}, "liga": {pos: {col: total}}} con MIN y las columnas de estadística.
